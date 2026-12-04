@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de usuarios — Ignix Core</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF7A28',
+        'on-primary': '#111113',
+        'primary-container': '#341100',
+        'on-primary-container': '#FF8D4D',
+        'secondary': '#1B1B1D',
+        'on-secondary': '#F3F0F2',
+        'surface': '#0D0D0F',
+        'surface-container-low': '#121215',
+        'surface-container': '#161618',
+        'surface-container-high': '#1F1F23',
+        'surface-container-highest': '#2A2A2F',
+        'on-surface': '#F3F0F2',
+        'on-surface-variant': '#ADAAAD',
+        'outline': '#2E2E32',
+        'outline-variant': '#232327',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271800',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-4">
+    <div class="flex items-center">
+      <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-on-surface-variant">
+        Bienvenido a Ignix Core
+      </span>
+    </div>
+
+    <div class="bg-surface-container border border-outline rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <section class="lg:col-span-5 bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 relative">
+        <span class="w-14 h-1 bg-primary rounded-full absolute top-0 left-8"></span>
+
+        <div class="flex flex-col gap-6 pt-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMHGKn0YIPmS_G578qBG2B3I-TsYS5zNXeYe3MRfMM6Do2j_7JwQN6kcrk0jXBoKu7nDxL-O-FJ2HUGKD5CIztYVGpLv1F2bCxniHAThFRG7sQL8AEgEbO-sQzKL6SK5Guh4mOrOhZlMmeoLW6tUK_V1COpxSeCJ_S6zvoGIBlR56pdb4b4qY2Ljp6gAfzNwWNf3iixObVGzISIaIVlawz8o_ddmTab5JQNHW0MZgotAgQyokpgK8eg2DZ" alt="Logo Ignix Core" class="h-20 sm:h-24 w-auto object-contain self-start rounded-md">
+
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-primary">
+              El sabor nos une
+            </span>
+            <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+              <span data-design-text-token="display-lg" class="block">Tu gente.</span>
+              <span data-design-text-token="display-lg" class="block">Tu parrilla.</span>
+              <span data-design-text-token="display-lg" class="block">Todo conectado.</span>
+            </h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              La pasión de tu asadero, ahora en un solo lugar. Enciende una nueva forma de trabajar.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <div class="bg-primary-container/35 border border-primary/35 rounded-md p-4 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-md bg-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">outdoor_grill</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="text-title-md text-on-surface">Hecho para tu asadero</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Cerca de tu equipo. Cerca de tu barrio.</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-on-surface-variant">
+            Pasión que se comparte.
+          </p>
+        </div>
+      </section>
+
+      <section class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col gap-6">
+        <header class="flex flex-col gap-1 pb-4 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            Crear cuenta
+          </h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+            Únete a nuestra familia Ignix Core
+          </p>
+        </header>
+
+        <div id="register-alert" role="alert" class="hidden items-center gap-2.5 px-3.5 py-2.5 rounded-md bg-error/15 border border-error/40 text-error text-body-sm">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+          <span id="register-alert-text" data-design-text-token="body-sm" class="text-body-sm"></span>
+        </div>
+
+        <form id="register-form" novalidate class="flex flex-col gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nombre completo</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">person</span>
+                <input id="reg-name" type="text" required placeholder="Ej. Juan Pérez" class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              </div>
+              <span id="err-name" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Número de documento</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">badge</span>
+                <input id="reg-doc" type="text" inputmode="numeric" required placeholder="Ej. 1023456789" class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary tabular-nums">
+              </div>
+              <span id="err-doc" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Correo electrónico</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="reg-email" type="email" inputmode="email" required placeholder="nombre@correo.com" class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              </div>
+              <span id="err-email" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Número de teléfono</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">call</span>
+                <input id="reg-phone" type="tel" inputmode="tel" required placeholder="Ej. 300 123 4567" class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary tabular-nums">
+              </div>
+              <span id="err-phone" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+            </label>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-password" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Contraseña</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="reg-password" type="password" required placeholder="Crea una contraseña" class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-10 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+                <button type="button" data-toggle-pass="reg-password" aria-label="Mostrar u ocultar contraseña" class="absolute right-3 text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="err-password" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-confirm" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Confirmar contraseña</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="reg-confirm" type="password" required placeholder="Repite tu contraseña" class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-10 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+                <button type="button" data-toggle-pass="reg-confirm" aria-label="Mostrar u ocultar confirmación" class="absolute right-3 text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="err-confirm" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant -mt-2">
+            Usa al menos 8 caracteres, una letra y un número.
+          </p>
+
+          <div class="flex flex-col gap-2.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tipo de usuario</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Tipo de usuario">
+              <button type="button" data-role-option="Administrador" aria-checked="false" role="radio" class="role-card min-w-0 bg-surface-container-high border border-outline rounded-md px-3 py-2.5 flex items-center justify-between gap-2 text-on-surface-variant hover:border-on-surface-variant transition-colors">
+                <span class="flex items-center gap-1.5 min-w-0">
+                  <span class="material-symbols-outlined text-[17px] shrink-0" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Administrador</span>
+                </span>
+                <span class="role-dot w-4 h-4 rounded-full border border-on-surface-variant shrink-0"></span>
+              </button>
+
+              <button type="button" data-role-option="Empleado" aria-checked="false" role="radio" class="role-card min-w-0 bg-surface-container-high border border-outline rounded-md px-3 py-2.5 flex items-center justify-between gap-2 text-on-surface-variant hover:border-on-surface-variant transition-colors">
+                <span class="flex items-center gap-1.5 min-w-0">
+                  <span class="material-symbols-outlined text-[17px] shrink-0" aria-hidden="true">badge</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Empleado</span>
+                </span>
+                <span class="role-dot w-4 h-4 rounded-full border border-on-surface-variant shrink-0"></span>
+              </button>
+
+              <button type="button" data-role-option="Cliente" aria-checked="true" role="radio" class="role-card min-w-0 bg-primary-container/60 border border-primary rounded-md px-3 py-2.5 flex items-center justify-between gap-2 text-primary transition-colors">
+                <span class="flex items-center gap-1.5 min-w-0">
+                  <span class="material-symbols-outlined text-[17px] shrink-0" aria-hidden="true">person</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Cliente</span>
+                </span>
+                <span class="role-dot w-4 h-4 rounded-full border-4 border-primary bg-surface shrink-0"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="reg-terms" type="checkbox" class="w-4 h-4 rounded-sm bg-surface-container-high border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">
+                Acepto los
+                <button type="button" id="open-terms-modal" class="text-primary hover:underline font-label">términos y condiciones</button>
+              </span>
+            </label>
+            <span id="err-terms" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-label text-label-lg px-6 py-3 rounded-md transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Registrarme</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <div class="flex items-center justify-center gap-2 text-body-sm pt-1">
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">¿Ya tienes una cuenta?</span>
+            <a href="../inicio_de_sesi_n/code.html" class="text-primary hover:underline">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Inicia sesión</span>
+            </a>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <footer class="flex flex-col sm:flex-row items-center justify-between gap-2 text-body-sm text-on-surface-variant pt-1">
+      <span data-design-text-token="body-sm" class="text-body-sm">© 2026 IGNIX CORE · El corazón de tu asadero</span>
+      <span data-design-text-token="body-sm" class="text-body-sm">Tu información, siempre protegida.</span>
+    </footer>
+  </main>
+
+  <dialog id="terms-modal" class="bg-surface-container border border-outline rounded-lg p-6 w-full max-w-lg text-on-surface backdrop:bg-surface/80">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+      <h3 data-design-text-token="title-lg" class="text-title-lg text-on-surface">Términos y condiciones</h3>
+      <button type="button" id="close-terms-modal" aria-label="Cerrar diálogo" class="w-8 h-8 rounded-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="py-5 flex flex-col gap-3 text-body-md text-on-surface-variant">
+      <p data-design-text-token="body-md" class="text-body-md">Al registrarte en Ignix Core autorizas el uso de tus datos de identificación y contacto exclusivamente para la gestión operativa de tu asadero, control de roles y seguimiento de pedidos.</p>
+      <p data-design-text-token="body-sm" class="text-body-sm">Puedes solicitar la actualización o eliminación de tu cuenta desde el módulo de Gestión de usuarios en cualquier momento.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+      <button type="button" id="accept-terms-btn" class="px-5 py-2 rounded-md bg-primary text-on-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Aceptar términos</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 items-center gap-2.5 px-4 py-3 rounded-md bg-surface-container-high border border-primary/50 text-on-surface text-body-md shadow-lg">
+    <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-text" data-design-text-token="body-md" class="text-body-md"></span>
+  </div>
+
+  <script>
+    (function () {
+      let selectedRole = 'Cliente';
+      const roleCards = document.querySelectorAll('.role-card');
+
+      roleCards.forEach(card => {
+        card.addEventListener('click', () => {
+          selectedRole = card.getAttribute('data-role-option');
+          roleCards.forEach(c => {
+            const dot = c.querySelector('.role-dot');
+            const isSelected = c === card;
+            c.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.className = 'role-card min-w-0 bg-primary-container/60 border border-primary rounded-md px-3 py-2.5 flex items-center justify-between gap-2 text-primary transition-colors';
+              dot.className = 'role-dot w-4 h-4 rounded-full border-4 border-primary bg-surface shrink-0';
+            } else {
+              c.className = 'role-card min-w-0 bg-surface-container-high border border-outline rounded-md px-3 py-2.5 flex items-center justify-between gap-2 text-on-surface-variant hover:border-on-surface-variant transition-colors';
+              dot.className = 'role-dot w-4 h-4 rounded-full border border-on-surface-variant shrink-0';
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-pass]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.getAttribute('data-toggle-pass'));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          icon.textContent = show ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      const termsModal = document.getElementById('terms-modal');
+      document.getElementById('open-terms-modal').addEventListener('click', () => termsModal.showModal());
+      document.getElementById('close-terms-modal').addEventListener('click', () => termsModal.close());
+      document.getElementById('accept-terms-btn').addEventListener('click', () => {
+        document.getElementById('reg-terms').checked = true;
+        termsModal.close();
+      });
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+      }
+
+      document.getElementById('register-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const fields = ['name', 'doc', 'email', 'phone', 'password', 'confirm', 'terms'];
+        fields.forEach(f => document.getElementById('err-' + f).classList.add('hidden'));
+        const alertBox = document.getElementById('register-alert');
+        alertBox.classList.add('hidden');
+        alertBox.classList.remove('flex');
+
+        const name = document.getElementById('reg-name').value.trim();
+        const doc = document.getElementById('reg-doc').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const pass = document.getElementById('reg-password').value;
+        const confirm = document.getElementById('reg-confirm').value;
+        const terms = document.getElementById('reg-terms').checked;
+
+        let valid = true;
+        const setErr = (id, msg) => {
+          const el = document.getElementById('err-' + id);
+          el.textContent = msg;
+          el.classList.remove('hidden');
+          valid = false;
+        };
+
+        if (!name) setErr('name', 'Ingresa tu nombre completo.');
+        if (!doc || !/^\d{6,12}$/.test(doc)) setErr('doc', 'Ingresa un número de documento válido.');
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) setErr('email', 'Ingresa un correo válido.');
+        if (!phone || phone.length < 7) setErr('phone', 'Ingresa un teléfono válido.');
+        if (!pass || pass.length < 8 || !/[a-zA-Z]/.test(pass) || !/\d/.test(pass)) {
+          setErr('password', 'Mínimo 8 caracteres, una letra y un número.');
+        }
+        if (confirm !== pass || !confirm) setErr('confirm', 'Las contraseñas no coinciden.');
+        if (!terms) setErr('terms', 'Debes aceptar los términos y condiciones.');
+
+        if (!valid) {
+          document.getElementById('register-alert-text').textContent = 'Por favor corrige los campos señalados para completar tu registro.';
+          alertBox.classList.remove('hidden');
+          alertBox.classList.add('flex');
+          return;
+        }
+
+        try {
+          const stored = JSON.parse(localStorage.getItem('ignix_users') || '[]');
+          stored.unshift({
+            id: Date.now(),
+            name,
+            doc,
+            email,
+            phone,
+            role: selectedRole,
+            status: 'Activo'
+          });
+          localStorage.setItem('ignix_users', JSON.stringify(stored));
+        } catch (err) {}
+
+        showToast('Cuenta creada para ' + name + ' (' + selectedRole + ').');
+        setTimeout(() => {
+          window.location.href = '../gesti_n_de_usuarios/code.html';
+        }, 800);
+      });
+    })();
+  </script>
+
+
+</body></html>

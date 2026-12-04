@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IGNIX CORE — Módulo Gestión de mesas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5A00',
+        'on-primary': '#0A0A0B',
+        'primary-hover': '#FF7024',
+        'primary-container': '#380D00',
+        'on-primary-container': '#FFDBCF',
+        'surface': '#0B0B0D',
+        'on-surface': '#F4F4F5',
+        'surface-container-low': '#121215',
+        'on-surface-container-low': '#F4F4F5',
+        'surface-container': '#16161A',
+        'on-surface-container': '#F4F4F5',
+        'surface-container-high': '#1E1E24',
+        'on-surface-container-high': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'on-surface-muted': '#94949E',
+        'outline': '#27272A',
+        'outline-warm': '#5B1B00',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#0D2918',
+        'on-success-container': '#86EFAC',
+        'occupied': '#3B82F6',
+        'on-occupied': '#09152E',
+        'occupied-container': '#0F2242',
+        'on-occupied-container': '#93C5FD',
+        'reserved': '#F59E0B',
+        'on-reserved': '#271402',
+        'reserved-container': '#2E1C06',
+        'on-reserved-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (Identical Shell) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline flex flex-col justify-between p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-md bg-primary-container border border-outline-warm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none tracking-tight">IGNIX</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-widest">CORE</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-container rounded-md border border-outline-warm p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">IC</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">IGNIX CORE</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Panel administrativo</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted">chevron_right</span>
+        </div>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">GESTIÓN</span>
+
+            <a href="../resumen_de_mesas_y_reservas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">grid_view</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Resumen</span>
+            </a>
+
+            <a href="../gesti_n_de_reservas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Reservas</span>
+            </a>
+
+            <a href="../gesti_n_de_mesas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">table_restaurant</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mesas</span>
+            </a>
+
+            <a href="../gesti_n_de_reservas/code.html#recordatorios" class="flex items-center justify-between px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Recordatorios</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm w-5 h-5 rounded-full bg-on-surface text-surface flex items-center justify-center tabular-nums">3</span>
+            </a>
+
+            <a href="../gesti_n_de_reservas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">group</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Clientes</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">CONFIGURACIÓN</span>
+            <a href="../gesti_n_de_reservas/code.html#preferencias" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">settings</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Preferencias</span>
+            </a>
+          </div>
+        
+          <div class="flex flex-col gap-1 pt-3 mt-2 border-t border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">OTROS MÓDULOS</span>
+            <a href="../panel_principal/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">home</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Panel y Caja</span>
+            </a>
+            <a href="../pedidos/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Pedidos e Inventario</span>
+            </a>
+            <a href="../gesti_n_de_usuarios/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">group</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Usuarios</span>
+            </a>
+            <a href="../inicio_de_sesi_n/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">logout</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Cerrar sesión</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="bg-surface-container rounded-md border border-outline p-4 flex flex-col gap-2">
+        <div class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+        </div>
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">¿Necesitas ayuda?</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Consulta nuestra guía de gestión.</p>
+        <a href="../resumen_de_mesas_y_reservas/code.html" class="inline-flex items-center gap-1 text-primary hover:text-primary-hover text-left mt-1">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Volver a Resumen</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 border-b border-outline bg-surface-container-low px-6 flex items-center justify-between gap-4">
+        <div class="relative w-full max-w-md flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 pointer-events-none">search</span>
+          <input id="mesa-search" type="search" placeholder="Buscar mesa por número o estado..." class="w-full rounded bg-surface-container border border-outline pl-10 pr-14 py-2 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+          <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted bg-surface-container-high border border-outline rounded px-1.5 py-0.5 absolute right-2.5">⌘ K</kbd>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="../gesti_n_de_reservas/code.html#recordatorios" aria-label="Recordatorios" class="w-10 h-10 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-warm flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+          </a>
+          <button id="btn-focus-register" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Registrar mesa</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6">
+        <section class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-wider">MÓDULO GESTIÓN DE MESAS</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Gestión de mesas</h1>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Haz clic en cualquier mesa para cambiar su estado en tiempo real.</p>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- RF-13: Estado de mesas (7 cols) -->
+          <div class="lg:col-span-7 bg-surface-container rounded-lg border border-outline p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">RF-13</p>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Estado de mesas</h2>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex flex-wrap items-center gap-4">
+                <button type="button" data-filter="all" class="filter-chip inline-flex items-center gap-2 text-body-sm text-on-surface font-medium">
+                  Todas
+                </button>
+                <button type="button" data-filter="Disponible" class="filter-chip inline-flex items-center gap-2 text-body-sm text-on-surface-variant hover:text-on-surface">
+                  <span class="w-3 h-3 rounded-full bg-success inline-block"></span>
+                  Disponible
+                </button>
+                <button type="button" data-filter="Ocupada" class="filter-chip inline-flex items-center gap-2 text-body-sm text-on-surface-variant hover:text-on-surface">
+                  <span class="w-3 h-3 rounded-full bg-occupied inline-block"></span>
+                  Ocupada
+                </button>
+                <button type="button" data-filter="Reservada" class="filter-chip inline-flex items-center gap-2 text-body-sm text-on-surface-variant hover:text-on-surface">
+                  <span class="w-3 h-3 rounded-full bg-reserved inline-block"></span>
+                  Reservada
+                </button>
+              </div>
+            </div>
+
+            <div id="rf13-grid" class="grid grid-cols-3 gap-4">
+              <!-- Tables 1..9 rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Right column: RF-11 Registro mesas + RF-12 Asignación mesa (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <!-- RF-11: Registro de mesas -->
+            <form id="form-rf11" class="bg-surface-container rounded-lg border border-outline p-6 flex flex-col gap-4">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">RF-11</p>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Registro de mesas</h2>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Número de mesa</span>
+                <input id="rf11-num" type="number" min="1" required placeholder="Ej. 10" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0 tabular-nums">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Capacidad</span>
+                <input id="rf11-cap" type="number" min="1" max="20" required placeholder="Ej. 4" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0 tabular-nums">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Estado inicial</span>
+                <select id="rf11-status" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2 text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value="Disponible" selected>Disponible</option>
+                  <option value="Ocupada">Ocupada</option>
+                  <option value="Reservada">Reservada</option>
+                </select>
+              </label>
+
+              <div class="flex items-center justify-end gap-3 pt-1">
+                <button id="btn-rf11-cancel" type="button" class="px-4 py-2 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+                  Cancelar
+                </button>
+                <button type="submit" class="px-5 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+                  Registrar
+                </button>
+              </div>
+            </form>
+
+            <!-- RF-12: Asignación de mesa -->
+            <form id="form-rf12" class="bg-surface-container rounded-lg border border-outline p-6 flex flex-col gap-4">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">RF-12</p>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Asignación de mesa</h2>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cliente</span>
+                <select id="rf12-client" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2 text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value="Ana Pérez">Ana Pérez</option>
+                  <option value="Luis Gómez">Luis Gómez</option>
+                  <option value="María López">María López</option>
+                  <option value="Mariana Costa">Mariana Costa</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mesero</span>
+                <select id="rf12-waiter" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2 text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value="Carlos Méndez">Carlos Méndez</option>
+                  <option value="Sofía Vargas">Sofía Vargas</option>
+                  <option value="Diego Torres">Diego Torres</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mesa</span>
+                <select id="rf12-table" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2 text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  <!-- Populated by JS -->
+                </select>
+              </label>
+
+              <button type="submit" class="w-full py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+                Asignar
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 bg-surface-container-high border border-outline-warm text-on-surface px-4 py-3 rounded-lg shadow-xl flex items-center gap-2 z-50">
+    <span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md">Acción completada</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ignix_core_mesas_v1';
+      let tables = [
+        { num: 1, capacity: 4, status: 'Disponible', assignedTo: '' },
+        { num: 2, capacity: 4, status: 'Ocupada', assignedTo: 'Luis Gómez' },
+        { num: 3, capacity: 2, status: 'Disponible', assignedTo: '' },
+        { num: 4, capacity: 4, status: 'Reservada', assignedTo: 'Mariana Costa' },
+        { num: 5, capacity: 6, status: 'Ocupada', assignedTo: 'Ana Pérez' },
+        { num: 6, capacity: 4, status: 'Disponible', assignedTo: '' },
+        { num: 7, capacity: 2, status: 'Disponible', assignedTo: '' },
+        { num: 8, capacity: 4, status: 'Disponible', assignedTo: '' },
+        { num: 9, capacity: 6, status: 'Ocupada', assignedTo: 'Lucía Ferrer' }
+      ];
+      let activeFilter = 'all';
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) tables = parsed;
+        }
+      } catch (e) {}
+
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tables)); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function statusStyles(status) {
+        if (status === 'Disponible') return 'bg-success-container text-on-success-container border-success';
+        if (status === 'Ocupada') return 'bg-occupied-container text-on-occupied-container border-occupied';
+        return 'bg-reserved-container text-on-reserved-container border-reserved';
+      }
+
+      function renderGrid() {
+        const q = document.getElementById('mesa-search').value.trim().toLowerCase();
+        const filtered = tables.filter(t => {
+          const matchFilter = activeFilter === 'all' || t.status === activeFilter;
+          const matchSearch = !q || String(t.num).includes(q) || t.status.toLowerCase().includes(q) || (t.assignedTo || '').toLowerCase().includes(q);
+          return matchFilter && matchSearch;
+        });
+
+        const grid = document.getElementById('rf13-grid');
+        grid.innerHTML = filtered.map(t => `
+          <button type="button" data-mesa-num="${t.num}" class="mesa-card p-5 rounded-lg border ${statusStyles(t.status)} flex flex-col items-center justify-center gap-1.5 hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">${t.num}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">${t.status} · ${t.capacity} pers.</span>
+            ${t.assignedTo ? `<span data-design-text-token="body-sm" class="font-body text-body-sm opacity-80 truncate max-w-full">${t.assignedTo}</span>` : ''}
+          </button>
+        `).join('');
+
+        grid.querySelectorAll('.mesa-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const num = Number(btn.dataset.mesaNum);
+            const t = tables.find(x => x.num === num);
+            if (!t) return;
+            const order = ['Disponible', 'Ocupada', 'Reservada'];
+            t.status = order[(order.indexOf(t.status) + 1) % order.length];
+            if (t.status === 'Disponible') t.assignedTo = '';
+            persist();
+            renderGrid();
+            renderSelect();
+            showToast(`Mesa ${t.num} ahora está ${t.status}`);
+          });
+        });
+      }
+
+      function renderSelect() {
+        const sel = document.getElementById('rf12-table');
+        sel.innerHTML = tables.map(t => `<option value="${t.num}">Mesa ${t.num} (${t.status})</option>`).join('');
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.dataset.filter;
+          renderGrid();
+        });
+      });
+
+      document.getElementById('mesa-search').addEventListener('input', renderGrid);
+      document.getElementById('btn-focus-register').addEventListener('click', () => document.getElementById('rf11-num').focus());
+      document.getElementById('btn-rf11-cancel').addEventListener('click', () => document.getElementById('form-rf11').reset());
+
+      // RF-11 Register table
+      document.getElementById('form-rf11').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const num = Number(document.getElementById('rf11-num').value);
+        const cap = Number(document.getElementById('rf11-cap').value) || 4;
+        const status = document.getElementById('rf11-status').value;
+        if (!num) return;
+        const existing = tables.find(t => t.num === num);
+        if (existing) {
+          existing.capacity = cap;
+          existing.status = status;
+        } else {
+          tables.push({ num, capacity: cap, status, assignedTo: '' });
+          tables.sort((a, b) => a.num - b.num);
+        }
+        persist();
+        renderGrid();
+        renderSelect();
+        e.target.reset();
+        showToast(`Mesa ${num} registrada (${status})`);
+      });
+
+      // RF-12 Assign table
+      document.getElementById('form-rf12').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const client = document.getElementById('rf12-client').value;
+        const waiter = document.getElementById('rf12-waiter').value;
+        const num = Number(document.getElementById('rf12-table').value);
+        const t = tables.find(x => x.num === num);
+        if (t) {
+          t.status = 'Ocupada';
+          t.assignedTo = `${client} (${waiter.split(' ')[0]})`;
+          persist();
+          renderGrid();
+          renderSelect();
+          showToast(`Mesa ${num} asignada a ${client} · Mesero: ${waiter}`);
+        }
+      });
+
+      renderGrid();
+      renderSelect();
+    })();
+  </script>
+
+
+</body></html>

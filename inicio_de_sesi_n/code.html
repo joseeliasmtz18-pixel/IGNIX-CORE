@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de sesión — Ignix Core</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF7A28',
+        'on-primary': '#111113',
+        'primary-container': '#341100',
+        'on-primary-container': '#FF8D4D',
+        'secondary': '#1B1B1D',
+        'on-secondary': '#F3F0F2',
+        'surface': '#0D0D0F',
+        'surface-container-low': '#121215',
+        'surface-container': '#161618',
+        'surface-container-high': '#1F1F23',
+        'surface-container-highest': '#2A2A2F',
+        'on-surface': '#F3F0F2',
+        'on-surface-variant': '#ADAAAD',
+        'outline': '#2E2E32',
+        'outline-variant': '#232327',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271800',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+      <!-- Left Hero Panel (Mockup Faithful) -->
+      <section class="lg:col-span-6 bg-surface-container-low border border-outline rounded-xl overflow-hidden flex flex-col justify-between min-h-[420px] lg:min-h-[680px]">
+        <div class="p-6 sm:p-8 flex flex-col gap-5 z-10">
+          <div class="flex items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMHGKn0YIPmS_G578qBG2B3I-TsYS5zNXeYe3MRfMM6Do2j_7JwQN6kcrk0jXBoKu7nDxL-O-FJ2HUGKD5CIztYVGpLv1F2bCxniHAThFRG7sQL8AEgEbO-sQzKL6SK5Guh4mOrOhZlMmeoLW6tUK_V1COpxSeCJ_S6zvoGIBlR56pdb4b4qY2Ljp6gAfzNwWNf3iixObVGzISIaIVlawz8o_ddmTab5JQNHW0MZgotAgQyokpgK8eg2DZ" alt="Logo Ignix Core" class="h-20 sm:h-24 w-auto object-contain rounded-md">
+          </div>
+          <div class="flex flex-col gap-2">
+            <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-balance">
+              <span data-design-text-token="display-lg" class="block text-on-surface">Tu pasión al fuego.</span>
+              <span data-design-text-token="display-lg" class="block text-primary">Tu negocio al día.</span>
+            </h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty max-w-md">
+              Menos enredos. Más sabor. Todo bajo control.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 min-h-[240px] sm:min-h-[300px] flex flex-col justify-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7WEEl_ZmHIJeo80MFEsB2_DcAsXNstI2CrSXi-iw2s1ge_QmImvkT3ADk2A6aAMqpTRv-BUsa_blKhAVg3_GzkSnKuokPtXxKg6V3xd_AI3rSxkEwFR8jw3qkGRSIcSz9TabjST-joxKD7XkikVkr6i5l5Opx9mHyZHMirGzodPddr9F4UbX7fnAZrkStFAQSomH_V9KCapJOl0cGYuotcpO8nsBZViuH4l7JyaH35ve1cEcP1e4kiJ93mMU" alt="Pollo asado al carbón en parrilla Ignix Core" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-b from-surface-container-low via-surface-container-low/30 to-surface/90"></div>
+          <div class="relative z-10 p-6 sm:p-8 flex flex-col items-start gap-3">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-surface-container/90 border border-outline">
+              <span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Hecho para tu asadero de barrio</span>
+            </div>
+            <p data-design-text-token="label-sm" class="text-label-sm uppercase tracking-wider text-on-surface-variant">
+              El mismo fuego. Una nueva forma de gestionar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Auth Column -->
+      <section class="lg:col-span-6 flex flex-col justify-between gap-6 py-2">
+        <div class="flex flex-col gap-6 my-auto w-full max-w-md mx-auto">
+          <div class="flex items-center gap-3">
+            <span class="w-5 h-0.5 bg-primary rounded-full"></span>
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-on-surface-variant">
+              Gestión con sabor a barrio
+            </span>
+          </div>
+
+          <div class="bg-surface-container border border-outline rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+            <div class="flex flex-col gap-1.5">
+              <span class="w-6 h-0.5 bg-primary rounded-full mb-2"></span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                ¡Bienvenido de nuevo!
+              </h2>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                Inicia sesión para continuar
+              </p>
+            </div>
+
+            <div id="login-alert" role="alert" class="hidden items-center gap-2.5 px-3.5 py-2.5 rounded-md bg-error/15 border border-error/40 text-error text-body-sm">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+              <span id="login-alert-text" data-design-text-token="body-sm" class="text-body-sm"></span>
+            </div>
+
+            <form id="login-form" novalidate class="flex flex-col gap-4">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2 w-full">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Correo electrónico</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+                  <input id="login-email" type="email" required autocomplete="email" placeholder="nombre@tuasadero.com" inputmode="email" class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary transition-colors duration-state-change">
+                </div>
+                <span id="login-email-error" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+              </label>
+
+              <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-2 w-full">
+                <label for="login-password" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Contraseña</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                  <input id="login-password" type="password" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-10 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary transition-colors duration-state-change">
+                  <button type="button" id="toggle-login-password" aria-label="Mostrar u ocultar contraseña" class="absolute right-3 text-on-surface-variant hover:text-on-surface transition-colors">
+                    <span id="toggle-login-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="login-password-error" class="hidden text-body-sm text-error" data-design-text-token="body-sm"></span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input id="login-remember" type="checkbox" class="w-4 h-4 rounded-sm bg-surface-container-high border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Recordarme</span>
+                </label>
+                <button type="button" id="open-forgot-modal" class="text-body-sm text-primary hover:underline">
+                  <span data-design-text-token="body-sm" class="text-body-sm">¿Olvidaste tu contraseña?</span>
+                </button>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-label text-label-lg px-6 py-3 rounded-md transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ingresar</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </form>
+
+            <div class="pt-4 border-t border-outline-variant flex items-center justify-center gap-2 text-body-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">¿No tienes una cuenta?</span>
+              <a href="../registro_de_usuarios/code.html" class="text-primary hover:underline">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Regístrate aquí</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="body-sm" class="text-body-sm">Tu negocio, en buenas manos.</span>
+          </div>
+        </div>
+
+        <footer class="w-full max-w-md mx-auto flex items-center justify-between text-body-sm text-on-surface-variant pt-2">
+          <span data-design-text-token="body-sm" class="text-body-sm">© 2026 IGNIX CORE</span>
+          <button type="button" id="open-help-modal" class="hover:text-on-surface transition-colors">
+            <span data-design-text-token="body-sm" class="text-body-sm">¿Necesitas ayuda?</span>
+          </button>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <dialog id="forgot-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="forgot-modal-title" class="bg-surface-container border border-outline rounded-lg p-6 w-full max-w-md text-on-surface backdrop:bg-surface/80">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+      <div>
+        <h3 id="forgot-modal-title" data-design-text-token="title-lg" class="text-title-lg text-on-surface">Recuperar contraseña</h3>
+        <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Te enviaremos un enlace de restablecimiento a tu correo.</p>
+      </div>
+      <button type="button" data-close-modal="forgot-modal" aria-label="Cerrar diálogo" class="w-8 h-8 rounded-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="forgot-form" class="py-5 flex flex-col gap-4">
+      <label class="flex flex-col gap-2">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Correo electrónico registrado</span>
+        <input id="forgot-email" type="email" required placeholder="nombre@tuasadero.com" class="w-full bg-surface-container-high border border-outline rounded-md px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+      </label>
+      <footer class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" data-close-modal="forgot-modal" class="px-4 py-2 rounded-md bg-surface-container-high border border-outline text-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="px-5 py-2 rounded-md bg-primary text-on-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Enviar enlace</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="help-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="help-modal-title" class="bg-surface-container border border-outline rounded-lg p-6 w-full max-w-md text-on-surface backdrop:bg-surface/80">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+      <div>
+        <h3 id="help-modal-title" data-design-text-token="title-lg" class="text-title-lg text-on-surface">Soporte Ignix Core</h3>
+        <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Asistencia para administradores y personal del asadero.</p>
+      </div>
+      <button type="button" data-close-modal="help-modal" aria-label="Cerrar diálogo" class="w-8 h-8 rounded-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="py-5 flex flex-col gap-3 text-body-md text-on-surface-variant">
+      <p data-design-text-token="body-md" class="text-body-md">Puedes ingresar con cualquier correo válido (por ejemplo <span class="font-mono text-mono-sm text-on-surface">admin@ignixcore.co</span>) y una contraseña de al menos 6 caracteres para probar el panel de gestión.</p>
+      <p data-design-text-token="body-sm" class="text-body-sm">Horario de soporte técnico: Lunes a Domingo, 8:00 a.m. – 9:00 p.m.</p>
+    </div>
+    <footer class="flex items-center justify-end pt-2 border-t border-outline-variant">
+      <button type="button" data-close-modal="help-modal" class="px-5 py-2 rounded-md bg-primary text-on-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Entendido</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 items-center gap-2.5 px-4 py-3 rounded-md bg-surface-container-high border border-primary/50 text-on-surface text-body-md shadow-lg">
+    <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-text" data-design-text-token="body-md" class="text-body-md"></span>
+  </div>
+
+  <script>
+    (function () {
+      const passwordInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('toggle-login-password');
+      const toggleIcon = document.getElementById('toggle-login-icon');
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
+      }
+
+      document.getElementById('open-forgot-modal').addEventListener('click', () => {
+        document.getElementById('forgot-modal').showModal();
+      });
+
+      document.getElementById('open-help-modal').addEventListener('click', () => {
+        document.getElementById('help-modal').showModal();
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.getAttribute('data-close-modal')).close();
+        });
+      });
+
+      document.getElementById('forgot-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('forgot-email').value.trim();
+        if (!email) return;
+        document.getElementById('forgot-modal').close();
+        showToast('Enlace de recuperación enviado a ' + email);
+      });
+
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('login-email');
+      const emailError = document.getElementById('login-email-error');
+      const passwordError = document.getElementById('login-password-error');
+      const loginAlert = document.getElementById('login-alert');
+      const loginAlertText = document.getElementById('login-alert-text');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        let valid = true;
+        emailError.classList.add('hidden');
+        passwordError.classList.add('hidden');
+        loginAlert.classList.add('hidden');
+        loginAlert.classList.remove('flex');
+
+        const emailVal = emailInput.value.trim();
+        const passVal = passwordInput.value;
+
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          emailError.textContent = 'Ingresa un correo electrónico válido.';
+          emailError.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!passVal || passVal.length < 6) {
+          passwordError.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+          passwordError.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!valid) {
+          loginAlertText.textContent = 'Revisa los campos marcados antes de ingresar.';
+          loginAlert.classList.remove('hidden');
+          loginAlert.classList.add('flex');
+          return;
+        }
+
+        try {
+          sessionStorage.setItem('ignix_current_user', JSON.stringify({
+            email: emailVal,
+            remember: document.getElementById('login-remember').checked
+          }));
+        } catch (err) {}
+
+        showToast('Inicio de sesión exitoso. Cargando panel...');
+        setTimeout(() => {
+          window.location.href = '../gesti_n_de_usuarios/code.html';
+        }, 650);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de usuarios — Ignix Core</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF7A28',
+        'on-primary': '#111113',
+        'primary-container': '#341100',
+        'on-primary-container': '#FF8D4D',
+        'secondary': '#1B1B1D',
+        'on-secondary': '#F3F0F2',
+        'surface': '#0D0D0F',
+        'surface-container-low': '#121215',
+        'surface-container': '#161618',
+        'surface-container-high': '#1F1F23',
+        'surface-container-highest': '#2A2A2F',
+        'on-surface': '#F3F0F2',
+        'on-surface-variant': '#ADAAAD',
+        'outline': '#2E2E32',
+        'outline-variant': '#232327',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271800',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="hidden lg:flex w-72 shrink-0 bg-surface-container-low border-r border-outline min-h-[1024px] flex-col justify-between p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-6">
+      <a href="../inicio_de_sesi_n/code.html" class="flex items-center gap-3 px-1">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMHGKn0YIPmS_G578qBG2B3I-TsYS5zNXeYe3MRfMM6Do2j_7JwQN6kcrk0jXBoKu7nDxL-O-FJ2HUGKD5CIztYVGpLv1F2bCxniHAThFRG7sQL8AEgEbO-sQzKL6SK5Guh4mOrOhZlMmeoLW6tUK_V1COpxSeCJ_S6zvoGIBlR56pdb4b4qY2Ljp6gAfzNwWNf3iixObVGzISIaIVlawz8o_ddmTab5JQNHW0MZgotAgQyokpgK8eg2DZ" alt="Logo Ignix Core" class="h-14 w-auto object-contain rounded-sm">
+      </a>
+
+      <nav aria-label="Módulos principales" class="flex flex-col gap-1">
+        <a href="../gesti_n_de_usuarios/code.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary-container/70 border border-primary/40 text-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de usuarios</span>
+        </a>
+        <a href="../gesti_n_de_reservas/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de reservas</span>
+        </a>
+        <a href="../gesti_n_de_mesas/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_restaurant</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de mesas</span>
+        </a>
+        <a href="../cierre_de_caja/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de caja</span>
+        </a>
+        <a href="../pedidos/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">outdoor_grill</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de pedidos</span>
+        </a>
+        <a href="../resumen_de_inventario/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de inventario</span>
+        </a>
+        <a href="../proveedores/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de proveedores</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-4 border-t border-outline-variant">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center font-label text-label-lg shrink-0">CM</div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="text-title-md text-on-surface truncate">Carlos Mendoza</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant truncate">Administrador</span>
+        </div>
+      </div>
+      <a href="../inicio_de_sesi_n/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="body-sm" class="text-body-sm">Cerrar sesión</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-surface-container-low border-b border-outline px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden w-9 h-9 rounded-md bg-surface-container-high border border-outline flex items-center justify-center text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-wider text-primary">Ignix Core</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">Gestión de usuarios</h1>
+        </div>
+      </div>
+
+      <button id="btn-new-user" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-label text-label-lg px-4 sm:px-5 py-2.5 rounded-md transition-colors duration-state-change hover:opacity-95 shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Nuevo usuario</span>
+      </button>
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 flex flex-col gap-6 max-w-7xl w-full mx-auto">
+      <section aria-label="Resumen de usuarios" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-2">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="text-title-md text-on-surface-variant">Total registrados</h2>
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">group</span>
+          </header>
+          <p id="kpi-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Cuentas en el sistema</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-2">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="text-title-md text-on-surface-variant">Usuarios activos</h2>
+            <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">verified_user</span>
+          </header>
+          <p id="kpi-active" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Con acceso habilitado</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-2">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="text-title-md text-on-surface-variant">Equipo del asadero</h2>
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">outdoor_grill</span>
+          </header>
+          <p id="kpi-staff" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Administradores y empleados</p>
+        </article>
+      </section>
+
+      <section class="bg-surface-container border border-outline rounded-lg p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-users" type="search" placeholder="Buscar por nombre, documento o correo..." class="w-full bg-surface-container-high border border-outline rounded-md pl-10 pr-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="filter-role" aria-label="Filtrar por rol" class="bg-surface-container-high border border-outline rounded-md px-3 py-2 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <option value="Todos">Todos los roles</option>
+            <option value="Administrador">Administrador</option>
+            <option value="Empleado">Empleado</option>
+            <option value="Cliente">Cliente</option>
+          </select>
+          <select id="filter-status" aria-label="Filtrar por estado" class="bg-surface-container-high border border-outline rounded-md px-3 py-2 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <option value="Todos">Todos los estados</option>
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </div>
+      </section>
+
+      <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container border border-outline rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline bg-surface-container-low">
+                <th scope="col" class="px-4 py-3 text-label-sm uppercase text-on-surface-variant"><span data-design-text-token="label-sm" class="text-label-sm">Usuario</span></th>
+                <th scope="col" class="px-4 py-3 text-label-sm uppercase text-on-surface-variant"><span data-design-text-token="label-sm" class="text-label-sm">Documento</span></th>
+                <th scope="col" class="px-4 py-3 text-label-sm uppercase text-on-surface-variant"><span data-design-text-token="label-sm" class="text-label-sm">Teléfono</span></th>
+                <th scope="col" class="px-4 py-3 text-label-sm uppercase text-on-surface-variant"><span data-design-text-token="label-sm" class="text-label-sm">Rol</span></th>
+                <th scope="col" class="px-4 py-3 text-label-sm uppercase text-on-surface-variant"><span data-design-text-token="label-sm" class="text-label-sm">Estado</span></th>
+                <th scope="col" class="px-4 py-3 text-right text-label-sm uppercase text-on-surface-variant"><span data-design-text-token="label-sm" class="text-label-sm">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="hidden p-8 text-center flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">person_search</span>
+          <p data-design-text-token="title-md" class="text-title-md text-on-surface">No se encontraron usuarios</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Prueba ajustando el buscador o los filtros de rol.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="mobile-drawer" class="bg-surface-container-low border-r border-outline p-5 w-72 min-h-[1024px] m-0 text-on-surface backdrop:bg-surface/80" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex items-center justify-between mb-6">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMHGKn0YIPmS_G578qBG2B3I-TsYS5zNXeYe3MRfMM6Do2j_7JwQN6kcrk0jXBoKu7nDxL-O-FJ2HUGKD5CIztYVGpLv1F2bCxniHAThFRG7sQL8AEgEbO-sQzKL6SK5Guh4mOrOhZlMmeoLW6tUK_V1COpxSeCJ_S6zvoGIBlR56pdb4b4qY2Ljp6gAfzNwWNf3iixObVGzISIaIVlawz8o_ddmTab5JQNHW0MZgotAgQyokpgK8eg2DZ" alt="Logo Ignix Core" class="h-12 w-auto object-contain">
+      <button type="button" id="close-drawer-btn" aria-label="Cerrar menú" class="w-8 h-8 rounded-sm bg-surface-container-high text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-2">
+      <a href="../gesti_n_de_usuarios/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary-container/70 text-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de usuarios</span>
+      </a>
+      <a href="../pedidos/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">outdoor_grill</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Pedidos y parrilla</span>
+      </a>
+      <a href="../resumen_de_inventario/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Inventario</span>
+      </a>
+      <a href="../inicio_de_sesi_n/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high mt-4 border-t border-outline-variant pt-4">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cerrar sesión</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <dialog id="user-form-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="bg-surface-container border border-outline rounded-lg p-6 w-full max-w-lg text-on-surface backdrop:bg-surface/80">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+      <div>
+        <h2 id="form-modal-title" data-design-text-token="title-lg" class="text-title-lg text-on-surface">Nuevo usuario</h2>
+        <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Completa los campos obligatorios para guardar el registro.</p>
+      </div>
+      <button type="button" data-close-dialog="user-form-modal" aria-label="Cerrar diálogo" class="w-8 h-8 rounded-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="user-crud-form" class="py-5 flex flex-col gap-4">
+      <input type="hidden" id="crud-id">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nombre completo *</span>
+          <input id="crud-name" type="text" required placeholder="Ej. Laura Gómez" class="bg-surface-container-high border border-outline rounded-md px-3 py-2 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Documento *</span>
+          <input id="crud-doc" type="text" required placeholder="Ej. 1025489632" class="bg-surface-container-high border border-outline rounded-md px-3 py-2 text-body-md text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Correo electrónico *</span>
+          <input id="crud-email" type="email" required placeholder="laura@ignixcore.co" class="bg-surface-container-high border border-outline rounded-md px-3 py-2 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Teléfono *</span>
+          <input id="crud-phone" type="tel" required placeholder="310 456 7890" class="bg-surface-container-high border border-outline rounded-md px-3 py-2 text-body-md text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rol *</span>
+          <select id="crud-role" class="bg-surface-container-high border border-outline rounded-md px-3 py-2 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <option value="Administrador">Administrador</option>
+            <option value="Empleado">Empleado</option>
+            <option value="Cliente">Cliente</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Estado *</span>
+          <select id="crud-status" class="bg-surface-container-high border border-outline rounded-md px-3 py-2 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </label>
+      </div>
+      <footer class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+        <button type="button" data-close-dialog="user-form-modal" class="px-4 py-2 rounded-md bg-surface-container-high border border-outline text-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="px-5 py-2 rounded-md bg-primary text-on-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Guardar usuario</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="user-view-modal" class="bg-surface-container border border-outline rounded-lg p-6 w-full max-w-md text-on-surface backdrop:bg-surface/80">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+      <h2 data-design-text-token="title-lg" class="text-title-lg text-on-surface">Detalle del usuario</h2>
+      <button type="button" data-close-dialog="user-view-modal" aria-label="Cerrar diálogo" class="w-8 h-8 rounded-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="view-modal-body" class="py-5 flex flex-col gap-3 text-body-md"></div>
+    <footer class="flex items-center justify-end pt-4 border-t border-outline-variant">
+      <button type="button" data-close-dialog="user-view-modal" class="px-5 py-2 rounded-md bg-primary text-on-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cerrar</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <dialog id="user-delete-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="bg-surface-container border border-outline rounded-lg p-6 w-full max-w-md text-on-surface backdrop:bg-surface/80">
+    <header class="pb-3">
+      <h2 data-design-text-token="title-lg" class="text-title-lg text-on-surface">¿Eliminar usuario?</h2>
+    </header>
+    <p id="delete-modal-text" data-design-text-token="body-md" class="text-body-md text-on-surface-variant pb-5"></p>
+    <footer class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+      <button type="button" data-close-dialog="user-delete-modal" class="px-4 py-2 rounded-md bg-surface-container-high border border-outline text-on-surface">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancelar</span>
+      </button>
+      <button type="button" id="confirm-delete-btn" class="px-5 py-2 rounded-md bg-error text-on-error">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Eliminar</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 items-center gap-2.5 px-4 py-3 rounded-md bg-surface-container-high border border-primary/50 text-on-surface text-body-md shadow-lg">
+    <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-text" data-design-text-token="body-md" class="text-body-md"></span>
+  </div>
+
+  <script>
+    (function () {
+      const defaultUsers = [
+        { id: 1, name: 'Carlos Mendoza', doc: '1023456789', email: 'carlos.mendoza@ignixcore.co', phone: '310 458 9210', role: 'Administrador', status: 'Activo' },
+        { id: 2, name: 'Valentina Rojas', doc: '1032789412', email: 'valentina.rojas@ignixcore.co', phone: '315 890 1144', role: 'Empleado', status: 'Activo' },
+        { id: 3, name: 'Andrés Felipe Castro', doc: '1018945230', email: 'andres.castro@ignixcore.co', phone: '320 334 7812', role: 'Empleado', status: 'Activo' },
+        { id: 4, name: 'Camila Torres', doc: '1098456123', email: 'camila.torres@correo.com', phone: '301 776 5409', role: 'Cliente', status: 'Activo' },
+        { id: 5, name: 'Mateo Villalobos', doc: '1045123890', email: 'mateo.v@correo.com', phone: '318 221 9045', role: 'Cliente', status: 'Inactivo' }
+      ];
+
+      let users = defaultUsers;
+      try {
+        const saved = JSON.parse(localStorage.getItem('ignix_users') || 'null');
+        if (Array.isArray(saved) && saved.length > 0) {
+          users = saved;
+        } else {
+          localStorage.setItem('ignix_users', JSON.stringify(defaultUsers));
+        }
+      } catch (e) {}
+
+      let pendingDeleteId = null;
+
+      function saveUsers() {
+        try { localStorage.setItem('ignix_users', JSON.stringify(users)); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        t.classList.remove('hidden');
+        t.classList.add('flex');
+        setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2800);
+      }
+
+      function renderTable() {
+        const q = document.getElementById('search-users').value.trim().toLowerCase();
+        const roleFilter = document.getElementById('filter-role').value;
+        const statusFilter = document.getElementById('filter-status').value;
+
+        document.getElementById('kpi-total').textContent = users.length;
+        document.getElementById('kpi-active').textContent = users.filter(u => u.status === 'Activo').length;
+        document.getElementById('kpi-staff').textContent = users.filter(u => u.role === 'Administrador' || u.role === 'Empleado').length;
+
+        const filtered = users.filter(u => {
+          const matchQ = !q || u.name.toLowerCase().includes(q) || u.doc.includes(q) || u.email.toLowerCase().includes(q);
+          const matchRole = roleFilter === 'Todos' || u.role === roleFilter;
+          const matchStatus = statusFilter === 'Todos' || u.status === statusFilter;
+          return matchQ && matchRole && matchStatus;
+        });
+
+        const tbody = document.getElementById('users-tbody');
+        const empty = document.getElementById('empty-state');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          empty.classList.add('flex');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+
+        tbody.innerHTML = filtered.map(u => {
+          const initials = u.name.split(' ').slice(0, 2).map(p => p[0]).join('').toUpperCase();
+          const roleClass = u.role === 'Administrador'
+            ? 'bg-primary-container text-on-primary-container'
+            : u.role === 'Empleado'
+              ? 'bg-surface-container-highest text-on-surface'
+              : 'bg-surface-container-high text-on-surface-variant border border-outline';
+          const statusColor = u.status === 'Activo' ? 'text-success' : 'text-on-surface-variant';
+          const statusDot = u.status === 'Activo' ? 'bg-success' : 'bg-on-surface-variant';
+
+          return `
+            <tr class="hover:bg-surface-container-high/50 transition-colors">
+              <td class="px-4 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline flex items-center justify-center text-label-sm text-primary shrink-0">${initials}</div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="text-title-md text-on-surface">${u.name}</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">${u.email}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">${u.doc}</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">${u.phone}</td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-body-sm ${roleClass}">${u.role}</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center gap-1.5 text-body-sm ${statusColor}">
+                  <span class="w-1.5 h-1.5 rounded-full ${statusDot}"></span>
+                  ${u.status}
+                </span>
+              </td>
+              <td class="px-4 py-3.5 text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" data-action="view" data-id="${u.id}" aria-label="Ver ${u.name}" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                  </button>
+                  <button type="button" data-action="edit" data-id="${u.id}" aria-label="Editar ${u.name}" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" data-action="delete" data-id="${u.id}" aria-label="Eliminar ${u.name}" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-error flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('search-users').addEventListener('input', renderTable);
+      document.getElementById('filter-role').addEventListener('change', renderTable);
+      document.getElementById('filter-status').addEventListener('change', renderTable);
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-drawer').showModal());
+      document.getElementById('close-drawer-btn').addEventListener('click', () => document.getElementById('mobile-drawer').close());
+
+      document.querySelectorAll('[data-close-dialog]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.getAttribute('data-close-dialog')).close());
+      });
+
+      document.getElementById('btn-new-user').addEventListener('click', () => {
+        document.getElementById('form-modal-title').textContent = 'Nuevo usuario';
+        document.getElementById('crud-id').value = '';
+        document.getElementById('user-crud-form').reset();
+        document.getElementById('user-form-modal').showModal();
+      });
+
+      document.getElementById('users-tbody').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = Number(btn.getAttribute('data-id'));
+        const action = btn.getAttribute('data-action');
+        const user = users.find(u => u.id === id);
+        if (!user) return;
+
+        if (action === 'view') {
+          document.getElementById('view-modal-body').innerHTML = `
+            <div class="flex justify-between py-1.5 border-b border-outline-variant"><span class="text-on-surface-variant">Nombre</span><span class="text-on-surface font-label">${user.name}</span></div>
+            <div class="flex justify-between py-1.5 border-b border-outline-variant"><span class="text-on-surface-variant">Documento</span><span class="font-mono text-mono-sm text-on-surface tabular-nums">${user.doc}</span></div>
+            <div class="flex justify-between py-1.5 border-b border-outline-variant"><span class="text-on-surface-variant">Correo</span><span class="text-on-surface">${user.email}</span></div>
+            <div class="flex justify-between py-1.5 border-b border-outline-variant"><span class="text-on-surface-variant">Teléfono</span><span class="font-mono text-mono-sm text-on-surface tabular-nums">${user.phone}</span></div>
+            <div class="flex justify-between py-1.5 border-b border-outline-variant"><span class="text-on-surface-variant">Rol</span><span class="text-primary font-label">${user.role}</span></div>
+            <div class="flex justify-between py-1.5"><span class="text-on-surface-variant">Estado</span><span class="text-on-surface">${user.status}</span></div>
+          `;
+          document.getElementById('user-view-modal').showModal();
+        } else if (action === 'edit') {
+          document.getElementById('form-modal-title').textContent = 'Editar usuario';
+          document.getElementById('crud-id').value = user.id;
+          document.getElementById('crud-name').value = user.name;
+          document.getElementById('crud-doc').value = user.doc;
+          document.getElementById('crud-email').value = user.email;
+          document.getElementById('crud-phone').value = user.phone;
+          document.getElementById('crud-role').value = user.role;
+          document.getElementById('crud-status').value = user.status;
+          document.getElementById('user-form-modal').showModal();
+        } else if (action === 'delete') {
+          pendingDeleteId = id;
+          document.getElementById('delete-modal-text').textContent = `Se eliminará permanentemente la cuenta de ${user.name} (${user.role}).`;
+          document.getElementById('user-delete-modal').showModal();
+        }
+      });
+
+      document.getElementById('user-crud-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const idVal = document.getElementById('crud-id').value;
+        const payload = {
+          name: document.getElementById('crud-name').value.trim(),
+          doc: document.getElementById('crud-doc').value.trim(),
+          email: document.getElementById('crud-email').value.trim(),
+          phone: document.getElementById('crud-phone').value.trim(),
+          role: document.getElementById('crud-role').value,
+          status: document.getElementById('crud-status').value
+        };
+
+        if (idVal) {
+          const idx = users.findIndex(u => u.id === Number(idVal));
+          if (idx !== -1) users[idx] = { ...users[idx], ...payload };
+          showToast('Usuario actualizado correctamente.');
+        } else {
+          users.unshift({ id: Date.now(), ...payload });
+          showToast('Nuevo usuario creado.');
+        }
+
+        saveUsers();
+        document.getElementById('user-form-modal').close();
+        renderTable();
+      });
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        if (pendingDeleteId !== null) {
+          users = users.filter(u => u.id !== pendingDeleteId);
+          saveUsers();
+          pendingDeleteId = null;
+          document.getElementById('user-delete-modal').close();
+          renderTable();
+          showToast('Usuario eliminado del sistema.');
+        }
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

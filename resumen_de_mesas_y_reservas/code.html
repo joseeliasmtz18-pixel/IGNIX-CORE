@@ -1,0 +1,755 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IGNIX CORE — Resumen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5A00',
+        'on-primary': '#0A0A0B',
+        'primary-hover': '#FF7024',
+        'primary-container': '#380D00',
+        'on-primary-container': '#FFDBCF',
+        'surface': '#0B0B0D',
+        'on-surface': '#F4F4F5',
+        'surface-container-low': '#121215',
+        'on-surface-container-low': '#F4F4F5',
+        'surface-container': '#16161A',
+        'on-surface-container': '#F4F4F5',
+        'surface-container-high': '#1E1E24',
+        'on-surface-container-high': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'on-surface-muted': '#94949E',
+        'outline': '#27272A',
+        'outline-warm': '#5B1B00',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#0D2918',
+        'on-success-container': '#86EFAC',
+        'occupied': '#3B82F6',
+        'on-occupied': '#09152E',
+        'occupied-container': '#0F2242',
+        'on-occupied-container': '#93C5FD',
+        'reserved': '#F59E0B',
+        'on-reserved': '#271402',
+        'reserved-container': '#2E1C06',
+        'on-reserved-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline flex flex-col justify-between p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-md bg-primary-container border border-outline-warm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none tracking-tight">IGNIX</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-widest">CORE</span>
+          </div>
+        </div>
+
+        <!-- Workspace Switcher Card -->
+        <div class="bg-surface-container rounded-md border border-outline-warm p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">IC</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">IGNIX CORE</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Panel administrativo</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted">chevron_right</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Navegación principal" class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">GESTIÓN</span>
+
+            <a href="../resumen_de_mesas_y_reservas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">grid_view</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Resumen</span>
+            </a>
+
+            <a href="../gesti_n_de_reservas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Reservas</span>
+            </a>
+
+            <a href="../gesti_n_de_mesas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">table_restaurant</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Mesas</span>
+            </a>
+
+            <a href="../gesti_n_de_reservas/code.html#recordatorios" class="flex items-center justify-between px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Recordatorios</span>
+              </span>
+              <span id="sidebar-reminder-badge" data-design-text-token="body-sm" class="font-body text-body-sm w-5 h-5 rounded-full bg-on-surface text-surface flex items-center justify-center tabular-nums">3</span>
+            </a>
+
+            <a href="../gesti_n_de_reservas/code.html#clientes" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">group</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Clientes</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">CONFIGURACIÓN</span>
+            <a href="../gesti_n_de_reservas/code.html#preferencias" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">settings</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Preferencias</span>
+            </a>
+          </div>
+        
+          <div class="flex flex-col gap-1 pt-3 mt-2 border-t border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">OTROS MÓDULOS</span>
+            <a href="../panel_principal/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">home</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Panel y Caja</span>
+            </a>
+            <a href="../pedidos/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Pedidos e Inventario</span>
+            </a>
+            <a href="../gesti_n_de_usuarios/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">group</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Usuarios</span>
+            </a>
+            <a href="../inicio_de_sesi_n/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">logout</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Cerrar sesión</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Help Card -->
+      <div class="bg-surface-container rounded-md border border-outline p-4 flex flex-col gap-2">
+        <div class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+        </div>
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">¿Necesitas ayuda?</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Consulta nuestra guía de gestión.</p>
+        <button id="btn-open-guide" type="button" class="inline-flex items-center gap-1 text-primary hover:text-primary-hover text-left mt-1 transition-colors duration-state-change">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Ver guía</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 border-b border-outline bg-surface-container-low px-6 flex items-center justify-between gap-4">
+        <div class="relative w-full max-w-md flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 pointer-events-none">search</span>
+          <input id="global-search" type="search" placeholder="Buscar reserva o cliente..." class="w-full rounded bg-surface-container border border-outline pl-10 pr-14 py-2 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0 transition-colors duration-state-change">
+          <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted bg-surface-container-high border border-outline rounded px-1.5 py-0.5 absolute right-2.5">⌘ K</kbd>
+        </div>
+
+        <div class="flex items-center gap-3 relative">
+          <button id="btn-notifications" type="button" aria-label="Notificaciones" class="w-10 h-10 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-warm flex items-center justify-center relative transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span id="notif-dot" class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2"></span>
+          </button>
+
+          <!-- Notification Popover -->
+          <div id="notif-popover" class="hidden absolute right-0 top-12 w-80 bg-surface-container-low border border-outline-warm rounded-lg p-4 z-30 shadow-xl">
+            <div class="flex items-center justify-between pb-2 border-b border-outline mb-3">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Notificaciones</span>
+              <button id="btn-clear-notifs" type="button" class="text-primary hover:text-primary-hover text-body-sm">Marcar leídas</button>
+            </div>
+            <ul id="notif-list" class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+              <li class="p-2 rounded bg-surface-container">3 reservas sin confirmar para hoy</li>
+              <li class="p-2 rounded bg-surface-container">2 mesas pendientes por asignar (20:00 y 20:30)</li>
+            </ul>
+          </div>
+
+          <button id="btn-open-new-reservation" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Nueva reserva</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 p-6 flex flex-col gap-6">
+        <!-- Greeting + Day Switcher -->
+        <section class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <p id="date-eyebrow" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-wider">MIÉRCOLES, 14 DE MAYO</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Buenas tardes, José</h1>
+            <p id="greeting-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Todo está listo para el servicio de hoy.</p>
+          </div>
+
+          <!-- Ayer | Hoy | Mañana -->
+          <div role="tablist" aria-label="Selector de jornada" class="inline-flex items-center bg-surface-container border border-outline rounded-md p-1 gap-1">
+            <button type="button" data-day="ayer" class="day-tab px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ayer</span>
+            </button>
+            <button type="button" data-day="hoy" class="day-tab px-4 py-1.5 rounded bg-primary text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Hoy</span>
+            </button>
+            <button type="button" data-day="manana" class="day-tab px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mañana</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 KPI Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <!-- KPI 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container rounded-lg border border-outline-warm p-5 flex flex-col justify-between gap-4 h-full">
+            <header class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+              </span>
+              <span id="kpi-1-delta" data-design-text-token="body-sm" class="font-body text-body-sm text-primary">+12% <span class="text-on-surface-muted">vs. ayer</span></span>
+            </header>
+            <div>
+              <p id="kpi-1-val" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">28</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Reservas totales</p>
+            </div>
+            <!-- Mini bar chart -->
+            <div class="flex items-end gap-1.5 h-8 pt-1" aria-hidden="true">
+              <span class="flex-1 h-2 rounded-sm bg-primary-container"></span>
+              <span class="flex-1 h-3 rounded-sm bg-primary-container"></span>
+              <span class="flex-1 h-4 rounded-sm bg-outline-warm"></span>
+              <span class="flex-1 h-3 rounded-sm bg-outline-warm"></span>
+              <span class="flex-1 h-5 rounded-sm bg-outline-warm"></span>
+              <span class="flex-1 h-6 rounded-sm bg-primary"></span>
+              <span class="flex-1 h-5 rounded-sm bg-outline-warm"></span>
+              <span class="flex-1 h-7 rounded-sm bg-primary"></span>
+              <span class="flex-1 h-6 rounded-sm bg-primary"></span>
+              <span class="flex-1 h-8 rounded-sm bg-primary"></span>
+            </div>
+          </article>
+
+          <!-- KPI 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container rounded-lg border border-outline-warm p-5 flex flex-col justify-between gap-4 h-full">
+            <header class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">group</span>
+              </span>
+              <span id="kpi-2-delta" data-design-text-token="body-sm" class="font-body text-body-sm text-primary">+8% <span class="text-on-surface-muted">vs. ayer</span></span>
+            </header>
+            <div>
+              <p id="kpi-2-val" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">74</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Comensales esperados</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex-1 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                <div id="kpi-2-bar" class="h-full bg-primary rounded-full" style="width: 72%;"></div>
+              </div>
+              <span id="kpi-2-cap" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">72% capacidad</span>
+            </div>
+          </article>
+
+          <!-- KPI 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container rounded-lg border border-outline-warm p-5 flex flex-col justify-between gap-4 h-full">
+            <header class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">table_restaurant</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">de 18</span>
+            </header>
+            <div>
+              <p id="kpi-3-val" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">12</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mesas asignadas</p>
+            </div>
+            <div class="grid grid-cols-9 gap-1.5" aria-hidden="true">
+              <span class="h-2 rounded-sm bg-primary"></span>
+              <span class="h-2 rounded-sm bg-primary"></span>
+              <span class="h-2 rounded-sm bg-primary"></span>
+              <span class="h-2 rounded-sm bg-primary"></span>
+              <span class="h-2 rounded-sm bg-primary"></span>
+              <span class="h-2 rounded-sm bg-primary"></span>
+              <span class="h-2 rounded-sm bg-surface-container-high"></span>
+              <span class="h-2 rounded-sm bg-surface-container-high"></span>
+              <span class="h-2 rounded-sm bg-surface-container-high"></span>
+            </div>
+          </article>
+
+          <!-- KPI 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container rounded-lg border border-outline-warm p-5 flex flex-col justify-between gap-4 h-full">
+            <header class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">schedule</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">-4 min <span class="text-on-surface-muted">esta semana</span></span>
+            </header>
+            <div class="flex items-baseline gap-1.5">
+              <p id="kpi-4-val" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">18</p>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">min</span>
+            </div>
+            <div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mb-2">Espera promedio</p>
+              <svg viewBox="0 0 180 24" class="w-full h-5" fill="none" aria-hidden="true">
+                <path d="M4 18 L176 8" stroke="#FF5A00" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="6" cy="18" r="3" fill="#0B0B0D" stroke="#FF5A00" stroke-width="2"></circle>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Two Panels -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Próximas reservas (7 cols) -->
+          <div class="lg:col-span-7 bg-surface-container rounded-lg border border-outline p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface flex items-center gap-2">
+                  <span class="w-1 h-4 rounded-full bg-primary inline-block"></span>
+                  Próximas reservas
+                </h2>
+                <p id="upcoming-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">5 reservas en las próximas horas</p>
+              </div>
+              <a href="../gesti_n_de_reservas/code.html" class="inline-flex items-center gap-1 text-primary hover:text-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ver todas</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+
+            <div id="upcoming-list" class="flex flex-col divide-y divide-outline">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Recordatorios (5 cols) -->
+          <div class="lg:col-span-5 bg-surface-container rounded-lg border border-outline p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface flex items-center gap-2">
+                  <span class="w-1 h-4 rounded-full bg-primary inline-block"></span>
+                  Recordatorios
+                </h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Acciones que requieren atención</p>
+              </div>
+              <a href="../gesti_n_de_reservas/code.html#recordatorios" aria-label="Ver módulo de recordatorios" class="text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[20px]">more_horiz</span>
+              </a>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <!-- Reminder item 1 -->
+              <div class="bg-surface-container-low rounded-md border border-outline p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">notifications</span>
+                  </span>
+                  <div class="min-w-0">
+                    <p id="rem-1-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">3 reservas sin confirmar</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Para el servicio de esta noche</p>
+                  </div>
+                </div>
+                <button id="btn-send-reminders" type="button" class="px-4 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover shrink-0 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Enviar</span>
+                </button>
+              </div>
+
+              <!-- Reminder item 2 -->
+              <div class="bg-surface-container-low rounded-md border border-outline p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">person_add</span>
+                  </span>
+                  <div class="min-w-0">
+                    <p id="rem-2-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">2 mesas sin asignar</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Reservas de 20:00 y 20:30</p>
+                  </div>
+                </div>
+                <button id="btn-assign-tables" type="button" class="px-4 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover shrink-0 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Asignar</span>
+                </button>
+              </div>
+
+              <!-- Reminder item 3 -->
+              <div class="bg-surface-container-low rounded-md border border-outline p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">check</span>
+                  </span>
+                  <div class="min-w-0">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Turno preparado</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Equipo de sala completo</p>
+                  </div>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-success shrink-0">Listo</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Nueva Reserva (Exact match to doc2/image2.png) -->
+  <dialog id="modal-new-reservation" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-new-res-title" class="bg-surface-container-low text-on-surface border border-outline-warm rounded-lg p-6 w-full max-w-lg backdrop:bg-surface/80">
+    <header class="flex items-start justify-between pb-4 border-b border-outline">
+      <div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary mb-1">NUEVA RESERVA</p>
+        <h2 id="modal-new-res-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Añadir comensal</h2>
+      </div>
+      <button id="btn-close-modal" type="button" aria-label="Cerrar diálogo" class="w-8 h-8 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </header>
+
+    <form id="form-new-reservation" class="py-5 flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Nombre completo</span>
+        <input id="input-res-name" type="text" required placeholder="Ej. Carmen López" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+      </label>
+
+      <div class="grid grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Fecha</span>
+          <input id="input-res-date" type="text" required value="14/05/2025" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hora</span>
+          <input id="input-res-time" type="text" required value="08:00 p.m." class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Personas</span>
+          <select id="input-res-guests" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <option value="2" selected>2</option>
+            <option value="4">4</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Zona</span>
+          <select id="input-res-zone" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <option value="Salón principal" selected>Salón principal</option>
+            <option value="Salón">Salón</option>
+            <option value="Terraza">Terraza</option>
+            <option value="Privado">Privado</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Nota de la reserva</span>
+        <textarea id="input-res-note" rows="3" placeholder="Alergias, preferencias o celebración..." class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0"></textarea>
+      </label>
+
+      <footer class="flex items-center justify-end gap-3 pt-2">
+        <button id="btn-cancel-modal" type="button" class="px-4 py-2 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Crear reserva</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal: Guía de gestión -->
+  <dialog id="modal-guide" class="bg-surface-container-low text-on-surface border border-outline-warm rounded-lg p-6 w-full max-w-md backdrop:bg-surface/80">
+    <header class="flex items-start justify-between pb-3 border-b border-outline">
+      <div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary mb-1">AYUDA RÁPIDA</p>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Guía de gestión IGNIX CORE</h2>
+      </div>
+      <button id="btn-close-guide" type="button" aria-label="Cerrar guía" class="w-8 h-8 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </header>
+    <div class="py-4 flex flex-col gap-3 text-body-md text-on-surface-variant">
+      <p>1. Usa <strong class="text-on-surface">+ Nueva reserva</strong> para registrar comensales al instante.</p>
+      <p>2. En <strong class="text-on-surface">Reservas</strong> puedes confirmar estados, enviar recordatorios y guardar preferencias.</p>
+      <p>3. En <strong class="text-on-surface">Mesas</strong> consulta disponibilidad en tiempo real (Disponible, Ocupada, Reservada).</p>
+    </div>
+    <footer class="flex justify-end pt-2">
+      <button id="btn-ok-guide" type="button" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Entendido</button>
+    </footer>
+  </dialog>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 bg-surface-container-high border border-outline-warm text-on-surface px-4 py-3 rounded-lg shadow-xl flex items-center gap-2 z-50">
+    <span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md">Acción completada</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ignix_core_state_v1';
+
+      const defaultReservations = [
+        { id: 1, time: '12:30', initials: 'MC', name: 'Mariana Costa', guests: 4, zone: 'Terraza', status: 'Confirmada' },
+        { id: 2, time: '13:00', initials: 'SR', name: 'Sebastián Ruiz', guests: 2, zone: 'Salón', status: 'Por confirmar' },
+        { id: 3, time: '13:30', initials: 'LF', name: 'Lucía Ferrer', guests: 6, zone: 'Salón', status: 'Confirmada' },
+        { id: 4, time: '20:00', initials: 'AP', name: 'Ana Pérez', guests: 4, zone: 'Salón principal', status: 'Confirmada' },
+        { id: 5, time: '21:00', initials: 'LG', name: 'Luis Gómez', guests: 2, zone: 'Terraza', status: 'Por confirmar' }
+      ];
+
+      const dayPresets = {
+        ayer: { eyebrow: 'MARTES, 13 DE MAYO', subtitle: 'Resumen del servicio de ayer.', k1: 25, d1: '+4%', k2: 68, cap: '66% capacidad', bar: '66%', k3: 11, k4: 22 },
+        hoy: { eyebrow: 'MIÉRCOLES, 14 DE MAYO', subtitle: 'Todo está listo para el servicio de hoy.', k1: 28, d1: '+12%', k2: 74, cap: '72% capacidad', bar: '72%', k3: 12, k4: 18 },
+        manana: { eyebrow: 'JUEVES, 15 DE MAYO', subtitle: 'Previsión de reservas para mañana.', k1: 31, d1: '+10%', k2: 82, cap: '80% capacidad', bar: '80%', k3: 14, k4: 15 }
+      };
+
+      let state = { reservations: defaultReservations, extraCount: 0, remindersSent: false, tablesAssigned: false };
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.upcoming)) state.reservations = parsed.upcoming;
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          existing.upcoming = state.reservations;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2800);
+      }
+
+      function renderUpcoming(filter = '') {
+        const list = document.getElementById('upcoming-list');
+        const q = filter.trim().toLowerCase();
+        const filtered = state.reservations.filter(r => !q || r.name.toLowerCase().includes(q) || r.zone.toLowerCase().includes(q));
+        document.getElementById('upcoming-count-label').textContent = `${filtered.length} reservas en las próximas horas`;
+
+        list.innerHTML = filtered.slice(0, 5).map(r => {
+          const isConfirmed = r.status === 'Confirmada';
+          const badgeClass = isConfirmed
+            ? 'bg-primary-container text-on-primary-container border border-outline-warm'
+            : 'bg-reserved-container text-on-reserved-container border border-outline-warm';
+          const dotClass = isConfirmed ? 'bg-primary' : 'bg-reserved';
+          return `
+            <button type="button" data-res-id="${r.id}" class="res-row w-full py-3.5 px-2 flex items-center justify-between gap-4 hover:bg-surface-container-high rounded transition-colors duration-state-change text-left">
+              <div class="flex items-center gap-4 min-w-0">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums w-12 shrink-0">${r.time}</span>
+                <span class="w-9 h-9 rounded-full bg-surface-container-high border border-outline flex items-center justify-center text-label-sm font-label text-on-surface shrink-0">${r.initials}</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">${r.name}</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">${r.guests} personas · ${r.zone}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-body-sm ${badgeClass}">
+                  <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
+                  ${r.status}
+                </span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted">chevron_right</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.res-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.resId);
+            const item = state.reservations.find(x => x.id === id);
+            if (item) {
+              item.status = item.status === 'Confirmada' ? 'Por confirmar' : 'Confirmada';
+              saveState();
+              renderUpcoming(document.getElementById('global-search').value);
+              showToast(`Reserva de ${item.name} marcada como ${item.status}`);
+            }
+          });
+        });
+      }
+
+      // Day tabs
+      document.querySelectorAll('.day-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.day-tab').forEach(t => {
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+
+          const p = dayPresets[tab.dataset.day];
+          document.getElementById('date-eyebrow').textContent = p.eyebrow;
+          document.getElementById('greeting-subtitle').textContent = p.subtitle;
+          document.getElementById('kpi-1-val').textContent = p.k1 + state.extraCount;
+          document.getElementById('kpi-2-val').textContent = p.k2;
+          document.getElementById('kpi-2-cap').textContent = p.cap;
+          document.getElementById('kpi-2-bar').style.width = p.bar;
+          document.getElementById('kpi-3-val').textContent = p.k3;
+          document.getElementById('kpi-4-val').textContent = p.k4;
+        });
+      });
+
+      // Search + Cmd+K
+      const searchInput = document.getElementById('global-search');
+      searchInput.addEventListener('input', (e) => renderUpcoming(e.target.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // Notifications popover
+      const notifBtn = document.getElementById('btn-notifications');
+      const notifPopover = document.getElementById('notif-popover');
+      notifBtn.addEventListener('click', () => notifPopover.classList.toggle('hidden'));
+      document.getElementById('btn-clear-notifs').addEventListener('click', () => {
+        document.getElementById('notif-dot').classList.add('hidden');
+        document.getElementById('notif-list').innerHTML = '<li class="p-2 rounded bg-surface-container text-on-surface-muted">Sin notificaciones nuevas</li>';
+        notifPopover.classList.add('hidden');
+        showToast('Notificaciones marcadas como leídas');
+      });
+
+      // Modal Nueva Reserva
+      const modalNew = document.getElementById('modal-new-reservation');
+      document.getElementById('btn-open-new-reservation').addEventListener('click', () => modalNew.showModal());
+      document.getElementById('btn-close-modal').addEventListener('click', () => modalNew.close());
+      document.getElementById('btn-cancel-modal').addEventListener('click', () => modalNew.close());
+
+      document.getElementById('form-new-reservation').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('input-res-name').value.trim();
+        const time = document.getElementById('input-res-time').value.trim() || '20:00';
+        const guests = Number(document.getElementById('input-res-guests').value) || 2;
+        const zone = document.getElementById('input-res-zone').value;
+        if (!name) return;
+
+        const parts = name.split(/\s+/);
+        const initials = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'NC';
+        state.reservations.unshift({
+          id: Date.now(),
+          time: time.replace(' p.m.', '').replace(' a.m.', ''),
+          initials,
+          name,
+          guests,
+          zone,
+          status: 'Confirmada'
+        });
+        state.extraCount += 1;
+        document.getElementById('kpi-1-val').textContent = 28 + state.extraCount;
+        document.getElementById('kpi-2-val').textContent = Number(document.getElementById('kpi-2-val').textContent) + guests;
+        saveState();
+        renderUpcoming(searchInput.value);
+        e.target.reset();
+        modalNew.close();
+        showToast(`Reserva creada para ${name}`);
+      });
+
+      // Reminders buttons
+      document.getElementById('btn-send-reminders').addEventListener('click', function () {
+        this.textContent = 'Enviado';
+        this.classList.remove('bg-primary', 'text-on-primary');
+        this.classList.add('bg-success-container', 'text-on-success-container');
+        this.disabled = true;
+        document.getElementById('rem-1-title').textContent = 'Recordatorios enviados';
+        document.getElementById('sidebar-reminder-badge').textContent = '0';
+        showToast('3 recordatorios enviados correctamente');
+      });
+
+      document.getElementById('btn-assign-tables').addEventListener('click', function () {
+        this.textContent = 'Asignadas';
+        this.classList.remove('bg-primary', 'text-on-primary');
+        this.classList.add('bg-success-container', 'text-on-success-container');
+        this.disabled = true;
+        document.getElementById('rem-2-title').textContent = 'Mesas asignadas';
+        document.getElementById('kpi-3-val').textContent = Number(document.getElementById('kpi-3-val').textContent) + 2;
+        showToast('2 mesas asignadas para las 20:00 y 20:30');
+      });
+
+      // Guide Modal
+      const modalGuide = document.getElementById('modal-guide');
+      document.getElementById('btn-open-guide').addEventListener('click', () => modalGuide.showModal());
+      document.getElementById('btn-close-guide').addEventListener('click', () => modalGuide.close());
+      document.getElementById('btn-ok-guide').addEventListener('click', () => modalGuide.close());
+
+      renderUpcoming();
+    })();
+  </script>
+
+
+</body></html>

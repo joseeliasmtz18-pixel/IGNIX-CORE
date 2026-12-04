@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventas — Ignix Core</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B83B00',
+        'on-primary': '#FFFFFF',
+        'primary-bright': '#FF6B2B',
+        'primary-soft': '#2A150B',
+        'accent-amber': '#F59E0B',
+        'accent-amber-soft': '#291E09',
+        'success': '#22C55E',
+        'success-soft': '#0F291A',
+        'warning': '#F59E0B',
+        'warning-soft': '#2D2108',
+        'error': '#EF4444',
+        'error-soft': '#2D1214',
+        'surface': '#0A0A0C',
+        'surface-sidebar': '#0F0F12',
+        'surface-container': '#141418',
+        'surface-container-high': '#1C1C21',
+        'surface-container-highest': '#26262C',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#9CA3AF',
+        'on-surface-subtle': '#94A3B8',
+        'outline': '#27272E',
+        'outline-strong': '#3A3A44',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    dialog::backdrop { background: rgba(10, 10, 12, 0.78); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-surface/80 z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-sidebar border-r border-outline flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-lg py-lg border-b border-outline">
+          <a href="../panel_principal/code.html" class="flex items-center gap-sm">
+            <div class="w-10 h-10 rounded-md bg-primary-soft border border-primary/40 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-6 h-6 text-primary-bright" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 2.2c.4 2.6-.7 4.7-2.2 6.4-1.2 1.4-2.3 2.7-2.3 4.6 0 1.7 1.2 3.1 2.9 3.4-.9-.9-1.2-2.2-.7-3.4.5-1.2 1.7-2 2.9-2.7 1.4-.8 2.5-2.1 2.8-3.8 1.6 1.7 2.6 4 2.6 6.5 0 4.6-3.5 8.3-8 8.6C7 22 3.5 18.4 3.5 13.8c0-4.2 2.8-7.4 5.7-9.6 1.5-1.1 3.1-1.8 4.3-2z"></path>
+              </svg>
+            </div>
+            <div>
+              <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface tracking-tight leading-none">IGNIX</span>
+              <span data-design-text-token="title-md" class="block font-headline text-title-md text-primary-bright tracking-tight leading-none">CORE</span>
+            </div>
+          </a>
+          <div class="flex items-center gap-sm mt-sm">
+            <span class="h-0.5 w-6 bg-primary-bright rounded-full"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-widest">Restaurante</span>
+          </div>
+        </div>
+
+        <nav aria-label="Módulos principales" class="p-md flex flex-col gap-xs">
+          <a href="../panel_principal/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Panel</span>
+            </span>
+          </a>
+
+          <a href="../platos/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">room_service</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Platos</span>
+            </span>
+          </a>
+
+          <a href="../ventas/code.html" class="flex items-center justify-between px-md py-sm rounded bg-primary-soft border border-primary/40 text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md text-primary-bright" aria-hidden="true">credit_card</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ventas</span>
+            </span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../ingresos_y_egresos/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ingresos / Egresos</span>
+            </span>
+          </a>
+
+          <a href="../cierre_de_caja/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">point_of_sale</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cierre de caja</span>
+            </span>
+          </a>
+
+          <a href="../proveedores/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Proveedores</span>
+            </span>
+          </a>
+
+          <a href="../entregas/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Entregas</span>
+            </span>
+          </a>
+
+          <a href="../reportes/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reportes</span>
+            </span>
+          </a>
+        
+          <div class="pt-md mt-md border-t border-outline space-y-xs">
+            <p data-design-text-token="label-sm" class="px-md pb-xs font-label text-label-sm uppercase tracking-wider text-on-surface-subtle">Módulos</p>
+            <a href="../pedidos/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pedidos e Inventario</span>
+              </span>
+            </a>
+            <a href="../resumen_de_mesas_y_reservas/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_restaurant</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Mesas y Reservas</span>
+              </span>
+            </a>
+            <a href="../gesti_n_de_usuarios/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Usuarios</span>
+              </span>
+            </a>
+            <a href="../inicio_de_sesi_n/code.html" class="flex items-center justify-between px-md py-sm rounded border border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Cerrar sesión</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-md">
+        <div class="bg-surface-container border border-outline rounded-md p-md flex items-start gap-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-success mt-1 shrink-0" aria-hidden="true"></span>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sistema operativo</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Todos los módulos activos</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-outline px-lg flex items-center justify-between shrink-0 sticky top-0 z-20">
+        <div class="flex items-center gap-md">
+          <button type="button" onclick="toggleSidebar(true)" aria-label="Abrir menú" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-bright uppercase tracking-wider">IGNIX CORE · RESTAURANTE</p>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Ventas</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-lg">
+          <button type="button" aria-label="Notificaciones" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container hover:bg-surface-container-high border border-outline text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary-bright absolute top-2 right-2"></span>
+          </button>
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-primary-bright text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">LG</div>
+            <div class="hidden sm:block">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Luisa Gañán</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Administradora</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-lg lg:p-xl max-w-7xl w-full mx-auto flex flex-col gap-lg">
+        <!-- Module Header -->
+        <div class="flex items-center justify-between gap-md">
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-bright uppercase tracking-wider">RF-14 · VENTAS</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Registrar venta</h2>
+            <p id="order-number-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Pedido #IGX-048 · Atención en caja</p>
+          </div>
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-success-soft border border-success/30 text-success font-label text-label-md">Turno abierto</span>
+        </div>
+
+        <!-- Two-Column POS Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <!-- Left: Order Items -->
+          <section class="lg:col-span-8 bg-surface-container border border-outline rounded-lg p-lg flex flex-col gap-lg">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Pedido / Mesa</span>
+              <select id="mesa-select" class="w-full rounded bg-surface-container-high border border-outline focus:border-primary-bright focus:ring-0 text-on-surface font-body text-body-md px-md py-sm">
+                <option value="Mesa 08">Mesa 08</option>
+                <option value="Mesa 01">Mesa 01</option>
+                <option value="Mesa 04">Mesa 04</option>
+                <option value="Mesa 12">Mesa 12</option>
+                <option value="Para llevar">Para llevar</option>
+              </select>
+            </label>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline">
+                    <th scope="col" class="py-sm pr-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Producto</span></th>
+                    <th scope="col" class="py-sm px-md text-center"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Cant.</span></th>
+                    <th scope="col" class="py-sm px-md text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Precio</span></th>
+                    <th scope="col" class="py-sm pl-md text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Subtotal</span></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-body" class="divide-y divide-outline"></tbody>
+              </table>
+            </div>
+
+            <div>
+              <button type="button" onclick="openAddProductModal()" class="inline-flex items-center gap-xs font-label text-label-lg text-primary-bright hover:underline">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Agregar producto</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Right: Payment Summary -->
+          <aside data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-4 bg-surface-container border border-outline rounded-lg p-lg flex flex-col gap-md">
+            <header>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-bright uppercase tracking-wider mb-xs">RESUMEN DE VENTA</p>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Detalle del pago</h3>
+            </header>
+
+            <div class="flex flex-col gap-sm py-md border-y border-outline">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Subtotal</span>
+                <span id="summary-subtotal" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$ 76.000</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Impuestos incluidos</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">$ 0</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total</span>
+              <span id="summary-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-accent-amber tabular-nums">$ 76.000</span>
+            </div>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Método de pago</span>
+              <select id="payment-method" class="w-full rounded bg-surface-container-high border border-outline focus:border-primary-bright focus:ring-0 text-on-surface font-body text-body-md px-md py-sm">
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Transferencia">Transferencia</option>
+              </select>
+            </label>
+
+            <footer class="flex flex-col gap-sm pt-sm">
+              <button type="button" onclick="registerSale()" class="w-full inline-flex items-center justify-center gap-sm py-sm px-lg rounded bg-primary-bright hover:bg-primary text-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Registrar venta</span>
+              </button>
+              <button type="button" onclick="cancelSale()" class="w-full inline-flex items-center justify-center py-sm px-lg rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface border border-outline-strong transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancelar</span>
+              </button>
+            </footer>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Agregar Producto -->
+  <dialog id="add-product-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="add-prod-title" class="bg-surface-container text-on-surface border border-outline-strong rounded-lg p-0 w-full max-w-md">
+    <header class="flex items-start justify-between gap-md px-lg py-md border-b border-outline">
+      <div>
+        <h2 id="add-prod-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Agregar producto</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Selecciona un plato del menú para sumarlo al pedido.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;add-product-modal&#39;).close()" aria-label="Cerrar diálogo" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <div id="product-picker-list" class="p-lg flex flex-col gap-sm max-h-96 overflow-y-auto"></div>
+  </dialog>
+
+  <div id="toast" class="hidden fixed bottom-lg right-lg z-50 bg-surface-container-high border border-success/50 text-on-surface px-lg py-md rounded-md flex items-center gap-sm">
+    <span class="material-symbols-outlined text-title-md text-success">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md"></span>
+  </div>
+
+  <script>
+    const catalog = [
+      { id: 1, name: 'Pollo asado entero', price: 42000, img: '../../images/dish_pollo_entero.jpg' },
+      { id: 2, name: 'Medio pollo asado', price: 24000, img: '../../images/dish_medio_pollo.jpg' },
+      { id: 3, name: 'Cuarto de pollo asado', price: 15000, img: '../../images/dish_cuarto_pollo.jpg' },
+      { id: 4, name: 'Pollo broaster familiar', price: 46000, img: '../../images/dish_pollo_broaster.jpg' },
+      { id: 5, name: 'Hamburguesa clásica', price: 17000, img: '../../images/dish_hamburguesa.jpg' },
+      { id: 6, name: 'Parrillada mixta', price: 38000, img: '../../images/dish_parrillada.jpg' }
+    ];
+
+    let cart = [
+      { id: 1, name: 'Pollo asado entero', qty: 1, price: 42000, img: '../../images/dish_pollo_entero.jpg' },
+      { id: 5, name: 'Hamburguesa clásica', qty: 2, price: 17000, img: '../../images/dish_hamburguesa.jpg' }
+    ];
+    let orderSeq = 48;
+
+    function toggleSidebar(open) {
+      const s = document.getElementById('app-sidebar');
+      const b = document.getElementById('sidebar-backdrop');
+      if (open) { s.classList.remove('-translate-x-full'); b.classList.remove('hidden'); }
+      else { s.classList.add('-translate-x-full'); b.classList.add('hidden'); }
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+    function renderCart() {
+      const tbody = document.getElementById('cart-body');
+      if (cart.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-xl text-center text-on-surface-muted font-body text-body-md">No hay productos en el pedido. Usa "+ Agregar producto".</td></tr>`;
+      } else {
+        tbody.innerHTML = cart.map((item, idx) => `
+          <tr>
+            <td class="py-md pr-md">
+              <div class="flex items-center gap-md">
+                <img src="${item.img}" alt="${item.name}" class="w-12 h-10 rounded object-cover shrink-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${item.name}</span>
+              </div>
+            </td>
+            <td class="py-md px-md">
+              <div class="inline-flex items-center bg-surface-container-high border border-outline rounded">
+                <button type="button" onclick="updateQty(${idx}, -1)" aria-label="Disminuir cantidad" class="px-sm py-xs text-on-surface-muted hover:text-on-surface">−</button>
+                <span data-design-text-token="body-md" class="px-md py-xs font-body text-body-md text-on-surface tabular-nums">${item.qty}</span>
+                <button type="button" onclick="updateQty(${idx}, 1)" aria-label="Aumentar cantidad" class="px-sm py-xs text-on-surface-muted hover:text-on-surface">+</button>
+              </div>
+            </td>
+            <td class="py-md px-md text-right">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">$ ${item.price.toLocaleString('es-CO')}</span>
+            </td>
+            <td class="py-md pl-md text-right">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-accent-amber tabular-nums">$ ${(item.price * item.qty).toLocaleString('es-CO')}</span>
+            </td>
+          </tr>
+        `).join('');
+      }
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      document.getElementById('summary-subtotal').textContent = '$ ' + total.toLocaleString('es-CO');
+      document.getElementById('summary-total').textContent = '$ ' + total.toLocaleString('es-CO');
+    }
+    function updateQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+    function openAddProductModal() {
+      const list = document.getElementById('product-picker-list');
+      list.innerHTML = catalog.map(p => `
+        <button type="button" onclick="addProduct(${p.id})" class="flex items-center justify-between p-sm rounded bg-surface-container-high hover:bg-surface-container-highest border border-outline text-left transition-colors duration-state-change">
+          <div class="flex items-center gap-md">
+            <img src="${p.img}" alt="${p.name}" class="w-12 h-10 rounded object-cover">
+            <div>
+              <p class="font-label text-label-lg text-on-surface">${p.name}</p>
+              <p class="font-body text-body-sm text-accent-amber tabular-nums">$ ${p.price.toLocaleString('es-CO')}</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-primary-bright">add_circle</span>
+        </button>
+      `).join('');
+      document.getElementById('add-product-modal').showModal();
+    }
+    function addProduct(id) {
+      const prod = catalog.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      document.getElementById('add-product-modal').close();
+      renderCart();
+    }
+    function registerSale() {
+      if (cart.length === 0) {
+        showToast('Agrega al menos un producto antes de registrar.');
+        return;
+      }
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const mesa = document.getElementById('mesa-select').value;
+      const method = document.getElementById('payment-method').value;
+      try {
+        const prevTotal = Number(localStorage.getItem('ignix_extra_sales_total') || 0);
+        const prevCount = Number(localStorage.getItem('ignix_extra_sales_count') || 0);
+        localStorage.setItem('ignix_extra_sales_total', String(prevTotal + total));
+        localStorage.setItem('ignix_extra_sales_count', String(prevCount + 1));
+      } catch (e) {}
+      showToast(`Venta #IGX-0${orderSeq} (${mesa} · ${method}) por $ ${total.toLocaleString('es-CO')} registrada.`);
+      orderSeq += 1;
+      document.getElementById('order-number-label').textContent = `Pedido #IGX-0${orderSeq} · Atención en caja`;
+      cart = [];
+      renderCart();
+    }
+    function cancelSale() {
+      cart = [];
+      renderCart();
+      showToast('Pedido cancelado y limpiado.');
+    }
+    renderCart();
+  </script>
+
+
+</body></html>

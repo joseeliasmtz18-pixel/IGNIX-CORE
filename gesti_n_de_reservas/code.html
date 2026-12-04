@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IGNIX CORE — Módulo Gestión de reservas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5A00',
+        'on-primary': '#0A0A0B',
+        'primary-hover': '#FF7024',
+        'primary-container': '#380D00',
+        'on-primary-container': '#FFDBCF',
+        'surface': '#0B0B0D',
+        'on-surface': '#F4F4F5',
+        'surface-container-low': '#121215',
+        'on-surface-container-low': '#F4F4F5',
+        'surface-container': '#16161A',
+        'on-surface-container': '#F4F4F5',
+        'surface-container-high': '#1E1E24',
+        'on-surface-container-high': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'on-surface-muted': '#94949E',
+        'outline': '#27272A',
+        'outline-warm': '#5B1B00',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#0D2918',
+        'on-success-container': '#86EFAC',
+        'occupied': '#3B82F6',
+        'on-occupied': '#09152E',
+        'occupied-container': '#0F2242',
+        'on-occupied-container': '#93C5FD',
+        'reserved': '#F59E0B',
+        'on-reserved': '#271402',
+        'reserved-container': '#2E1C06',
+        'on-reserved-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (Identical Shell) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline flex flex-col justify-between p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-md bg-primary-container border border-outline-warm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none tracking-tight">IGNIX</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-widest">CORE</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-container rounded-md border border-outline-warm p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">IC</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">IGNIX CORE</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Panel administrativo</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted">chevron_right</span>
+        </div>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">GESTIÓN</span>
+
+            <a href="../resumen_de_mesas_y_reservas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">grid_view</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Resumen</span>
+            </a>
+
+            <a href="../gesti_n_de_reservas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reservas</span>
+            </a>
+
+            <a href="../gesti_n_de_mesas/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">table_restaurant</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Mesas</span>
+            </a>
+
+            <button type="button" data-module-tab="rf08" class="sidebar-subtab flex items-center justify-between px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change text-left">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Recordatorios</span>
+              </span>
+              <span id="sidebar-reminder-badge" data-design-text-token="body-sm" class="font-body text-body-sm w-5 h-5 rounded-full bg-on-surface text-surface flex items-center justify-center tabular-nums">3</span>
+            </button>
+
+            <button type="button" data-module-tab="rf07" class="sidebar-subtab flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-[20px]">group</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Clientes</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">CONFIGURACIÓN</span>
+            <button type="button" data-module-tab="rf10" class="sidebar-subtab flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-[20px]">settings</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Preferencias</span>
+            </button>
+          </div>
+        
+          <div class="flex flex-col gap-1 pt-3 mt-2 border-t border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 mb-1">OTROS MÓDULOS</span>
+            <a href="../panel_principal/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">home</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Panel y Caja</span>
+            </a>
+            <a href="../pedidos/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Pedidos e Inventario</span>
+            </a>
+            <a href="../gesti_n_de_usuarios/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">group</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Usuarios</span>
+            </a>
+            <a href="../inicio_de_sesi_n/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">logout</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Cerrar sesión</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="bg-surface-container rounded-md border border-outline p-4 flex flex-col gap-2">
+        <div class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+        </div>
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">¿Necesitas ayuda?</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Consulta nuestra guía de gestión.</p>
+        <a href="../resumen_de_mesas_y_reservas/code.html" class="inline-flex items-center gap-1 text-primary hover:text-primary-hover text-left mt-1">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Volver a Resumen</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 border-b border-outline bg-surface-container-low px-6 flex items-center justify-between gap-4">
+        <div class="relative w-full max-w-md flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 pointer-events-none">search</span>
+          <input id="top-search" type="search" placeholder="Buscar reserva o cliente..." class="w-full rounded bg-surface-container border border-outline pl-10 pr-14 py-2 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+          <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted bg-surface-container-high border border-outline rounded px-1.5 py-0.5 absolute right-2.5">⌘ K</kbd>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="btn-top-bell" type="button" aria-label="Recordatorios" class="w-10 h-10 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-warm flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+          </button>
+          <button id="btn-open-new-reservation" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Nueva reserva</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6">
+        <!-- Module Header + RF Tabs -->
+        <section class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-wider">MÓDULO GESTIÓN DE RESERVAS</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Gestión de reservas</h1>
+          </div>
+
+          <div role="tablist" aria-label="Submódulos de reservas" class="inline-flex flex-wrap items-center bg-surface-container border border-outline rounded-md p-1 gap-1">
+            <button type="button" data-module-tab="rf07" class="rf-tab px-3.5 py-1.5 rounded bg-primary text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">RF-07 · Reservas</span>
+            </button>
+            <button type="button" data-module-tab="rf08" class="rf-tab px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">RF-08 · Recordatorios</span>
+            </button>
+            <button type="button" data-module-tab="rf09" class="rf-tab px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">RF-09 · Asignación mesas</span>
+            </button>
+            <button type="button" data-module-tab="rf10" class="rf-tab px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">RF-10 · Preferencias</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Panel RF-07: Reservas -->
+        <section id="panel-rf07" class="rf-panel flex flex-col gap-4">
+          <div class="bg-surface-container rounded-lg border border-outline p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Reservas</h2>
+              <div class="flex items-center gap-3">
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">search</span>
+                  <input id="rf07-search" type="search" placeholder="Buscar reserva..." class="rounded bg-surface-container-high border border-outline pl-9 pr-3 py-2 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+                </div>
+                <button id="btn-rf07-filter-date" type="button" aria-label="Filtrar por fecha" class="w-10 h-10 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-warm flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-low rounded-md border border-outline">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-container">
+                    <th scope="col" class="px-4 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Cliente</span></th>
+                    <th scope="col" class="px-4 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Fecha</span></th>
+                    <th scope="col" class="px-4 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Hora</span></th>
+                    <th scope="col" class="px-4 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Mesa</span></th>
+                    <th scope="col" class="px-4 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Estado</span></th>
+                    <th scope="col" class="px-4 py-3 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Acción</span></th>
+                  </tr>
+                </thead>
+                <tbody id="rf07-tbody" class="divide-y divide-outline">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex items-center justify-between pt-2">
+              <span id="rf07-count" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mostrando 3 reservas</span>
+              <div class="inline-flex items-center gap-1.5">
+                <button id="btn-prev-page" type="button" aria-label="Página anterior" class="w-8 h-8 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </button>
+                <button type="button" data-page="1" class="page-btn w-8 h-8 rounded bg-primary text-on-primary font-label text-label-lg flex items-center justify-center">1</button>
+                <button type="button" data-page="2" class="page-btn w-8 h-8 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-lg flex items-center justify-center">2</button>
+                <button id="btn-next-page" type="button" aria-label="Página siguiente" class="w-8 h-8 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel RF-08: Recordatorios -->
+        <section id="panel-rf08" class="rf-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 bg-surface-container rounded-lg border border-outline-warm p-6 flex flex-col items-center text-center gap-4">
+            <div class="w-16 h-16 rounded-full bg-primary-container border border-outline-warm text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[32px]">mail</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Enviar recordatorios de reservas</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Reduce las ausencias de tus clientes</p>
+            </div>
+            <button id="btn-rf08-send-now" type="button" class="px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              Enviar ahora
+            </button>
+          </div>
+
+          <div class="lg:col-span-6 bg-surface-container rounded-lg border border-outline p-6 flex flex-col gap-4">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Próximos recordatorios</h3>
+            <div id="rf08-list" class="flex flex-col gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel RF-09: Asignación mesas -->
+        <section id="panel-rf09" class="rf-panel hidden bg-surface-container rounded-lg border border-outline p-6 max-w-2xl flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Asignación de mesas</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Selecciona una reserva y elige la mesa disponible en la cuadrícula.</p>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Reserva seleccionada</span>
+            <select id="rf09-res-select" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <!-- Populated by JS -->
+            </select>
+          </label>
+
+          <div class="grid grid-cols-3 gap-3" id="rf09-table-grid">
+            <!-- Tables 1..9 rendered by JS -->
+          </div>
+
+          <button id="btn-rf09-assign" type="button" class="w-full py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+            Asignar mesa
+          </button>
+        </section>
+
+        <!-- Panel RF-10: Preferencias -->
+        <section id="panel-rf10" class="rf-panel hidden bg-surface-container rounded-lg border border-outline p-6 max-w-2xl flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Preferencias del cliente</h2>
+            <select id="rf10-client-select" class="rounded bg-surface-container-high border border-outline px-3 py-1.5 text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="Ana Pérez">Ana Pérez</option>
+              <option value="Luis Gómez">Luis Gómez</option>
+              <option value="María López">María López</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <label class="flex items-center gap-3 p-3 rounded bg-surface-container-low border border-outline cursor-pointer hover:border-outline-warm">
+              <input id="pref-gluten" type="checkbox" class="rounded bg-surface-container-high border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sin gluten</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded bg-surface-container-low border border-outline cursor-pointer hover:border-outline-warm">
+              <input id="pref-veg" type="checkbox" class="rounded bg-surface-container-high border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Vegetariano</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded bg-surface-container-low border border-outline cursor-pointer hover:border-outline-warm">
+              <input id="pref-lactose" type="checkbox" class="rounded bg-surface-container-high border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sin lactosa</span>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Notas adicionales</span>
+            <textarea id="pref-notes" rows="4" placeholder="Agregar nota..." class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0"></textarea>
+          </label>
+
+          <div class="flex justify-end">
+            <button id="btn-rf10-save" type="button" class="px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              Guardar
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Nueva Reserva -->
+  <dialog id="modal-new-reservation" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-new-res-title" class="bg-surface-container-low text-on-surface border border-outline-warm rounded-lg p-6 w-full max-w-lg backdrop:bg-surface/80">
+    <header class="flex items-start justify-between pb-4 border-b border-outline">
+      <div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary mb-1">NUEVA RESERVA</p>
+        <h2 id="modal-new-res-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Añadir comensal</h2>
+      </div>
+      <button id="btn-close-modal" type="button" aria-label="Cerrar diálogo" class="w-8 h-8 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </header>
+    <form id="form-new-reservation" class="py-5 flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Nombre completo</span>
+        <input id="input-res-name" type="text" required placeholder="Ej. Carmen López" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+      </label>
+      <div class="grid grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Fecha</span>
+          <input id="input-res-date" type="text" required value="26/04/2025" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hora</span>
+          <input id="input-res-time" type="text" required value="20:00" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+        </label>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mesa</span>
+          <select id="input-res-table" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <option value="1">Mesa 1</option>
+            <option value="3">Mesa 3</option>
+            <option value="6">Mesa 6</option>
+            <option value="7">Mesa 7</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Zona</span>
+          <select id="input-res-zone" class="w-full rounded bg-surface-container-high border border-outline px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <option value="Salón principal" selected>Salón principal</option>
+            <option value="Terraza">Terraza</option>
+          </select>
+        </label>
+      </div>
+      <footer class="flex items-center justify-end gap-3 pt-2">
+        <button id="btn-cancel-modal" type="button" class="px-4 py-2 rounded text-on-surface-variant hover:text-on-surface">Cancelar</button>
+        <button type="submit" class="px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Crear reserva</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 bg-surface-container-high border border-outline-warm text-on-surface px-4 py-3 rounded-lg shadow-xl flex items-center gap-2 z-50">
+    <span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md">Acción completada</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ignix_core_reservas_v1';
+      let reservations = [
+        { id: 1, client: 'Ana Pérez', date: '25/04/2025', time: '20:00', table: 5, status: 'Confirmada' },
+        { id: 2, client: 'Luis Gómez', date: '25/04/2025', time: '21:00', table: 2, status: 'Pendiente' },
+        { id: 3, client: 'María López', date: '26/04/2025', time: '19:30', table: 8, status: 'Confirmada' },
+        { id: 4, client: 'Mariana Costa', date: '14/05/2025', time: '12:30', table: 4, status: 'Confirmada' },
+        { id: 5, client: 'Sebastián Ruiz', date: '14/05/2025', time: '13:00', table: 1, status: 'Pendiente' }
+      ];
+      let reminders = [
+        { id: 1, datetime: '25/04/2025 - 20:00', client: 'Ana Pérez', status: 'Pendiente' },
+        { id: 2, datetime: '25/04/2025 - 21:00', client: 'Luis Gómez', status: 'Pendiente' },
+        { id: 3, datetime: '26/04/2025 - 19:30', client: 'María López', status: 'Pendiente' }
+      ];
+      let prefsByClient = {};
+      let selectedTableRF09 = 5;
+      let currentPage = 1;
+      const pageSize = 3;
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const p = JSON.parse(saved);
+          if (p.reservations) reservations = p.reservations;
+          if (p.reminders) reminders = p.reminders;
+          if (p.prefsByClient) prefsByClient = p.prefsByClient;
+        }
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ reservations, reminders, prefsByClient }));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.rf-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+        document.querySelectorAll('.rf-tab').forEach(b => {
+          if (b.dataset.moduleTab === tabId) {
+            b.classList.add('bg-primary', 'text-on-primary');
+            b.classList.remove('text-on-surface-variant');
+          } else {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-module-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.moduleTab));
+      });
+      document.getElementById('btn-top-bell').addEventListener('click', () => switchTab('rf08'));
+
+      // RF-07 Table
+      function renderTable() {
+        const q = (document.getElementById('rf07-search').value || document.getElementById('top-search').value).trim().toLowerCase();
+        const filtered = reservations.filter(r => !q || r.client.toLowerCase().includes(q) || String(r.table).includes(q));
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(start, start + pageSize);
+        document.getElementById('rf07-count').textContent = `Mostrando ${pageItems.length} de ${filtered.length} reservas`;
+
+        const tbody = document.getElementById('rf07-tbody');
+        tbody.innerHTML = pageItems.map(r => {
+          const ok = r.status === 'Confirmada';
+          const badge = ok
+            ? 'bg-success-container text-on-success-container'
+            : 'bg-reserved-container text-on-reserved-container';
+          return `
+            <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+              <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">${r.client}</span></td>
+              <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">${r.date}</span></td>
+              <td class="px-4 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">${r.time}</span></td>
+              <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">${r.table}</span></td>
+              <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full text-body-sm ${badge}">${r.status}</span></td>
+              <td class="px-4 py-3.5 text-right">
+                <button type="button" data-toggle-id="${r.id}" class="btn-toggle-status px-3 py-1 rounded bg-surface-container-high border border-outline hover:border-primary text-body-sm text-on-surface">
+                  ${ok ? 'Marcar pendiente' : 'Confirmar'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('.btn-toggle-status').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = reservations.find(x => x.id === Number(btn.dataset.toggleId));
+            if (item) {
+              item.status = item.status === 'Confirmada' ? 'Pendiente' : 'Confirmada';
+              persist();
+              renderTable();
+              showToast(`${item.client}: ${item.status}`);
+            }
+          });
+        });
+
+        // Update RF-09 dropdown
+        const sel = document.getElementById('rf09-res-select');
+        sel.innerHTML = reservations.map(r => `<option value="${r.id}">${r.client} — ${r.date} ${r.time} (Mesa ${r.table})</option>`).join('');
+      }
+
+      document.getElementById('rf07-search').addEventListener('input', () => { currentPage = 1; renderTable(); });
+      document.getElementById('top-search').addEventListener('input', () => { currentPage = 1; renderTable(); });
+      document.querySelectorAll('.page-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPage = Number(btn.dataset.page);
+          document.querySelectorAll('.page-btn').forEach(b => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          renderTable();
+        });
+      });
+      document.getElementById('btn-prev-page').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable(); } });
+      document.getElementById('btn-next-page').addEventListener('click', () => { if (currentPage * pageSize < reservations.length) { currentPage++; renderTable(); } });
+
+      // RF-08 Recordatorios
+      function renderReminders() {
+        const pendingCount = reminders.filter(r => r.status === 'Pendiente').length;
+        document.getElementById('sidebar-reminder-badge').textContent = pendingCount;
+        document.getElementById('rf08-list').innerHTML = reminders.map(r => {
+          const isSent = r.status === 'Enviado';
+          const badge = isSent ? 'bg-success-container text-on-success-container' : 'bg-reserved-container text-on-reserved-container';
+          return `
+            <div class="p-3.5 rounded-md bg-surface-container-low border border-outline flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-[20px]">calendar_month</span>
+                <div>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">${r.datetime}</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${r.client}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-body-sm ${badge}">${r.status}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('btn-rf08-send-now').addEventListener('click', () => {
+        reminders.forEach(r => r.status = 'Enviado');
+        persist();
+        renderReminders();
+        showToast('Recordatorios enviados a todos los clientes');
+      });
+
+      // RF-09 Grid
+      function renderRF09Grid() {
+        const grid = document.getElementById('rf09-table-grid');
+        grid.innerHTML = [1,2,3,4,5,6,7,8,9].map(num => {
+          const active = num === selectedTableRF09;
+          const cls = active
+            ? 'bg-primary text-on-primary border-primary'
+            : 'bg-surface-container-low text-on-surface border-outline hover:border-primary';
+          return `<button type="button" data-table-num="${num}" class="rf09-table-btn py-4 rounded-md border font-headline text-headline-md tabular-nums transition-colors duration-state-change ${cls}">${num}</button>`;
+        }).join('');
+        grid.querySelectorAll('.rf09-table-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTableRF09 = Number(btn.dataset.tableNum);
+            renderRF09Grid();
+          });
+        });
+      }
+
+      document.getElementById('btn-rf09-assign').addEventListener('click', () => {
+        const resId = Number(document.getElementById('rf09-res-select').value);
+        const item = reservations.find(r => r.id === resId);
+        if (item) {
+          item.table = selectedTableRF09;
+          persist();
+          renderTable();
+          showToast(`Mesa ${selectedTableRF09} asignada a ${item.client}`);
+        }
+      });
+
+      // RF-10 Preferencias
+      function loadClientPrefs() {
+        const c = document.getElementById('rf10-client-select').value;
+        const p = prefsByClient[c] || { gluten: false, veg: false, lactose: false, notes: '' };
+        document.getElementById('pref-gluten').checked = !!p.gluten;
+        document.getElementById('pref-veg').checked = !!p.veg;
+        document.getElementById('pref-lactose').checked = !!p.lactose;
+        document.getElementById('pref-notes').value = p.notes || '';
+      }
+      document.getElementById('rf10-client-select').addEventListener('change', loadClientPrefs);
+      document.getElementById('btn-rf10-save').addEventListener('click', () => {
+        const c = document.getElementById('rf10-client-select').value;
+        prefsByClient[c] = {
+          gluten: document.getElementById('pref-gluten').checked,
+          veg: document.getElementById('pref-veg').checked,
+          lactose: document.getElementById('pref-lactose').checked,
+          notes: document.getElementById('pref-notes').value
+        };
+        persist();
+        showToast(`Preferencias guardadas para ${c}`);
+      });
+
+      // Modal Nueva Reserva
+      const modalNew = document.getElementById('modal-new-reservation');
+      document.getElementById('btn-open-new-reservation').addEventListener('click', () => modalNew.showModal());
+      document.getElementById('btn-close-modal').addEventListener('click', () => modalNew.close());
+      document.getElementById('btn-cancel-modal').addEventListener('click', () => modalNew.close());
+      document.getElementById('form-new-reservation').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const client = document.getElementById('input-res-name').value.trim();
+        const date = document.getElementById('input-res-date').value.trim();
+        const time = document.getElementById('input-res-time').value.trim();
+        const table = Number(document.getElementById('input-res-table').value);
+        if (!client) return;
+        reservations.unshift({ id: Date.now(), client, date, time, table, status: 'Confirmada' });
+        persist();
+        currentPage = 1;
+        renderTable();
+        e.target.reset();
+        modalNew.close();
+        showToast(`Reserva añadida para ${client}`);
+      });
+
+      // Handle hash navigation
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'recordatorios') switchTab('rf08');
+      else if (hash === 'preferencias') switchTab('rf10');
+
+      renderTable();
+      renderReminders();
+      renderRF09Grid();
+      loadClientPrefs();
+    })();
+  </script>
+
+
+</body></html>
